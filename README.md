@@ -12,6 +12,8 @@ Open [`index.html`](./index.html) directly in a modern browser. There is no buil
 
 - Add, duplicate, remove, and reorder offers.
 - Compare results in SGD or CNY with a configurable exchange rate and percentage baseline.
+- SGD → CNY refreshes when the page opens, using the latest published daily rate from [Frankfurter](https://frankfurter.dev/) and showing its rate date. Fetched rates are rounded to two decimal places for display and comparisons. This is a reference rate, not an intraday trading quote or a bank's conversion rate. You can type a manual rate or import one; an in-flight request will not overwrite it. Reloading fetches the latest rate again. If the request fails or exceeds eight seconds, the current saved rate remains in use, or 5.30 on a first visit. Automatic updates affect currency comparisons only, not native-currency salary or tax calculations.
+- 页面打开时会自动从[Frankfurter](https://frankfurter.dev/)获取最新公布的SGD兑CNY每日参考汇率，并显示汇率日期。获取的汇率四舍五入至小数点后两位，用于显示及比较。这不是实时交易报价或银行实际兑换价。手动输入或导入汇率后，尚未完成的请求不会覆盖它；重新打开页面会再次获取最新汇率。请求失败或超过8秒时保留当前已保存汇率，首次使用则保留5.30。汇率只影响跨币种比较，不改变原币种工资及税额。
 - Start with **Cash left after costs**: annual take-home cash minus housing, weekly food, other monthly costs and annual expenses, plus allowances. Enter realistic costs for each city.
 - Choose **Cash after costs + CPF / housing fund** to add annual employee and employer deposits to cash left. In each Singapore offer, select **All CPF accounts**, **Housing only: Ordinary Account**, or a **Custom percentage of total CPF**. China includes employee and employer housing-fund deposits. The included amount is shown in the chart, card and table.
 - Choose the current CPF age band to use its 2026 allocation. Changing the band loads its standard employee and employer contribution rates; manual rate overrides remain available. This current-payroll age band is separate from the retirement projection's start age.
@@ -66,9 +68,9 @@ All rates, ceilings, bonus eligibility, deductions, costs, and allowances can be
 
 ## Privacy / 隐私
 
-The app has no analytics, backend, cookies, or network requests. Offer data stays in the browser unless the user explicitly exports a JSON file.
+The app has no analytics, backend, or cookies. On page load, it requests only the public SGD/CNY exchange rate from `https://api.frankfurter.dev/v2/rate/sgd/cny`, with credentials and the referring page omitted. No salary, offer, cost, or retirement inputs are sent to the provider. Offer data stays in the browser unless the user explicitly exports a JSON file.
 
-本工具没有统计分析、后端服务或网络请求。除非用户主动导出JSON文件，否则薪酬数据只保存在本地浏览器中。
+本工具没有统计分析、后端服务或Cookie。页面打开时仅请求Frankfurter的公开SGD/CNY汇率，不附带凭据或来源页面。工资、薪酬方案、生活成本及退休输入均不会发送给汇率提供方。除非用户主动导出JSON文件，否则薪酬数据只保存在本地浏览器中。
 
 ## Accuracy
 
