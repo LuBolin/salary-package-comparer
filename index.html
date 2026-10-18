@@ -31,20 +31,24 @@
     input:focus, select:focus, button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 25%, transparent); outline-offset: 1px; }
     label { display: grid; align-content: start; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .02em; }
     .shell { max-width: 1440px; margin: auto; padding: 30px clamp(16px, 4vw, 54px) 64px; }
-    header { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    header { display: grid; gap: 20px; margin-bottom: 24px; }
     h1 { margin: 0 0 5px; font-size: clamp(28px, 4vw, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
     h2, h3 { margin: 0; }
     .subhead { margin: 0; color: var(--muted); max-width: 720px; }
     .profile-note { margin: 9px 0 0; max-width: 760px; color: var(--muted); font-size: 12px; }
     .profile-note strong { color: var(--text); }
-    .top-tools { display: flex; align-items: end; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+    .top-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding: 14px 0; border-block: 1px solid var(--line); }
+    .toolbar-settings, .toolbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .toolbar-actions { gap: 8px; margin-left: auto; }
     .language-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
     .language-switch button { min-width: 42px; padding: 5px 9px; border: 0; background: transparent; color: var(--muted); }
     .language-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); }
-    .save-status { align-self: center; color: var(--muted); font-size: 12px; }
-    .fx { display: grid; gap: 5px; width: 155px; }
-    .fx .field-help { margin: 0; line-height: 1.35; }
-    .fx a { color: var(--accent); }
+    .save-status { color: var(--muted); font-size: 11px; }
+    .fx { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .fx label { white-space: nowrap; }
+    .fx input { width: 70px; padding: 5px 6px; border: 0; border-radius: 6px; background: transparent; }
+    .fx-meta { margin: 0; color: var(--muted); font-size: 12px; }
+    .fx-meta a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; color: var(--accent); }
     .summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .58fr); gap: 18px; margin-bottom: 24px; }
     .panel, .scenario { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
     .panel { padding: 20px; }
@@ -122,18 +126,21 @@
     .scenario-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding: 10px 18px; border-top: 1px solid var(--line); }
     .scenario-actions button { padding: 7px 10px; font-size: 12px; }
     button:disabled { cursor: not-allowed; opacity: .4; }
-    .comparison { margin-top: 24px; }
+    .comparison { margin-bottom: 24px; }
+    .comparison th { white-space: normal; vertical-align: bottom; }
+    .comparison thead tr:first-child th[colspan] { text-align: center; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-    th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+    th[rowspan], td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
     th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
     .notes { margin-top: 24px; color: var(--muted); font-size: 12px; }
     .notes summary { color: var(--text); }
     .notes ul { padding-left: 20px; }
     .notes a { color: var(--accent); }
     .empty { color: var(--muted); padding: 32px 0; text-align: center; }
-    @media (max-width: 850px) { .summary { grid-template-columns: 1fr; } header { align-items: start; flex-direction: column; } }
+    @media (max-width: 850px) { .summary { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .toolbar-actions { width: 100%; margin-left: 0; } .toolbar-actions button { flex: 1; padding-inline: 10px; } .save-status { width: 100%; } }
     @media (max-width: 520px) { .inputs, .simple-settings, .advanced { grid-template-columns: 1fr; } .panel-head { align-items: flex-start; flex-direction: column; } .compare-tools { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .compare-tools label { min-width: 0; } .compare-tools label:last-child { grid-column: 1 / -1; } .bar-row { grid-template-columns: 100px 1fr; } .bar-value { grid-column: 2; } .breakdown, .cash-split { grid-template-columns: 1fr; } .metric, .metric:first-child { border-left: 0; border-top: 1px solid var(--line); padding: 8px 0 0; } }
     @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
     @media (prefers-color-scheme: dark) {
@@ -151,19 +158,23 @@
         <p class="profile-note"><strong data-i18n="profileLabel">Default model:</strong> <span data-i18n="profileText">Singapore uses citizen CPF; Shanghai uses a China-local contract. All example inputs are fictional and editable.</span></p>
       </div>
       <div class="top-tools">
-        <div class="language-switch" aria-label="Language">
-          <button id="lang-en" type="button" aria-pressed="true">EN</button><button id="lang-zh" type="button" aria-pressed="false">中文</button>
+        <div class="toolbar-settings">
+          <div class="language-switch" aria-label="Language">
+            <button id="lang-en" type="button" aria-pressed="true">EN</button><button id="lang-zh" type="button" aria-pressed="false">中文</button>
+          </div>
+          <div class="fx">
+            <label for="fx" data-i18n="fxLabel">1 SGD in CNY</label>
+            <input id="fx" type="number" min="0.01" step="any" value="5.30" inputmode="decimal" aria-describedby="fx-status">
+          </div>
+          <p class="fx-meta"><span id="fx-status" aria-live="polite" data-i18n="fxLoading">Fetching daily rate…</span> <a href="https://frankfurter.dev/" target="_blank" rel="noreferrer" aria-label="Frankfurter" title="Frankfurter">↗</a></p>
         </div>
-        <div class="fx">
-          <label for="fx" data-i18n="fxLabel">1 SGD in CNY</label>
-          <input id="fx" type="number" min="0.01" step="any" value="5.30" inputmode="decimal" aria-describedby="fx-status">
-          <p class="field-help"><span id="fx-status" aria-live="polite" data-i18n="fxLoading">Fetching daily rate…</span><br><a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">Frankfurter</a></p>
+        <div class="toolbar-actions">
+          <button id="export-data" class="ghost" type="button" data-i18n="exportData">Export data</button>
+          <button id="import-data" class="ghost" type="button" data-i18n="importData">Import data</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+          <button id="add" class="primary" type="button" data-i18n="addOffer">+ Add offer</button>
+          <span id="save-status" class="save-status" aria-live="polite" data-i18n="saved">Saved automatically</span>
         </div>
-        <button id="export-data" class="ghost" type="button" data-i18n="exportData">Export data</button>
-        <button id="import-data" class="ghost" type="button" data-i18n="importData">Import data</button>
-        <input id="import-file" type="file" accept="application/json,.json" hidden>
-        <button id="add" class="primary" type="button" data-i18n="addOffer">+ Add offer</button>
-        <span id="save-status" class="save-status" aria-live="polite" data-i18n="saved">Saved automatically</span>
       </div>
     </header>
 
@@ -172,7 +183,7 @@
         <div class="panel-head">
           <h2 id="bars-title">Cash left after costs</h2>
           <div class="compare-tools">
-            <label><span data-i18n="compare">Compare</span><select id="compare-metric"><option value="adjustedTakeHome" data-i18n="cashLeft">Cash left after costs</option><option value="adjustedTotalValue" data-i18n="cashPlusFunds">Cash after costs + CPF / housing fund</option><option value="retirementIncome" data-i18n="retirementIncome">Estimated retirement income / year</option><option value="takeHome" data-i18n="cashTakeHome">Cash take-home</option><option value="account" data-i18n="fundContributions">CPF / housing-fund contributions</option></select></label>
+            <label><span data-i18n="compare">Compare</span><select id="compare-metric"><option value="adjustedTotalValue" data-i18n="cashPlusFunds">Cash after costs + housing savings</option><option value="adjustedTakeHome" data-i18n="cashLeft">Cash left after costs</option><option value="housingFund" data-i18n="housingSavings">Housing savings / year</option><option value="retirementDeposits" data-i18n="retirementSavings">Retirement savings / year</option><option value="healthcareDeposits" data-i18n="healthcareSavings">Healthcare savings / year</option><option value="retirementIncome" data-i18n="retirementIncome">Lifetime pension / year</option><option value="takeHome" data-i18n="cashTakeHome">Cash take-home</option></select></label>
             <label><span data-i18n="displayAs">Display as</span><select id="display-currency"><option value="CNY">CNY</option><option value="SGD">SGD</option></select></label>
             <label><span data-i18n="percentageVs">Percentage vs</span><select id="baseline-offer"></select></label>
           </div>
@@ -187,15 +198,16 @@
       </div>
     </section>
 
-    <section id="scenarios" class="scenario-list" aria-label="Salary offers"></section>
-
     <section class="panel comparison">
-      <div class="panel-head"><h2 data-i18n="sideBySide">Side-by-side</h2><span data-i18n="nativeAnnual">Native currency · annual</span></div>
+      <div class="panel-head"><h2 data-i18n="benefitOverview">Compare matching benefits</h2><span id="overview-currency"></span></div>
       <div class="table-wrap"><table>
-        <thead><tr><th data-i18n="offer">Offer</th><th data-i18n="gross">Gross</th><th data-i18n="tax">Tax</th><th data-i18n="employeeContributions">Employee contributions</th><th data-i18n="takeHome">Take-home</th><th data-i18n="livingCosts">Living costs</th><th data-i18n="allowances">Allowances</th><th data-i18n="cashLeft">Cash left after costs</th><th data-i18n="fundContributions">CPF / housing-fund contributions</th><th data-i18n="includedFunds">Funds included in combined total</th><th data-i18n="cashPlusFunds">Cash after costs + CPF / housing fund</th><th data-i18n="retirementIncome">Estimated retirement income / year</th><th data-i18n="employeeInsurance">Employee social insurance</th><th data-i18n="employerInsurance">Employer social insurance</th><th data-i18n="employerContributions">Employer contributions</th></tr></thead>
+        <thead><tr><th scope="col" rowspan="2" data-i18n="offer">Offer</th><th scope="colgroup" colspan="4" data-i18n="whileWorking">While working · per year</th><th scope="col" data-i18n="afterPensionStarts">After pension starts</th></tr><tr><th scope="col" data-i18n="cashLeft">Cash left after costs</th><th scope="col" data-i18n="housingSavings">Housing savings / year</th><th scope="col" data-i18n="retirementSavings">Retirement savings / year</th><th scope="col" data-i18n="healthcareSavings">Healthcare savings / year</th><th scope="col" data-i18n="retirementIncome">Lifetime pension / year</th></tr></thead>
         <tbody id="comparison-body"></tbody>
       </table></div>
+      <p class="field-help" data-i18n="benefitOverviewHelp"></p>
     </section>
+
+    <section id="scenarios" class="scenario-list" aria-label="Salary offers"></section>
 
     <details id="assumptions" class="notes">
       <summary data-i18n="assumptionsTitle">Model assumptions and official sources</summary>
@@ -235,10 +247,8 @@
           <label class="check-label"><input class="sg-cpf-eligible" type="checkbox"><span><span data-i18n="sgCpfEligible">Singapore citizen / PR</span><small data-i18n="sgCpfHelp">Turn off for a foreign employee who is not a permanent resident. Tax residency is separate.</small></span></label>
         </div>
         <div class="location-fields sg-fields wide simple-settings sg-cpf-choice-fields">
-          <label><span data-i18n="cpfIncluded">CPF included in cash + funds</span><select class="sg-cpf-portion"><option value="all" data-i18n="cpfAll">All CPF accounts</option><option value="oa" data-i18n="cpfOaOnly">Housing only: Ordinary Account</option><option value="custom" data-i18n="cpfCustom">Custom percentage of total CPF</option></select></label>
           <label><span data-i18n="cpfAgeBand">Current CPF age band</span><select class="sg-cpf-age-band"><option value="35" data-i18n="cpfAge35">35 and below</option><option value="45">36–45</option><option value="50">46–50</option><option value="55">51–55</option><option value="60">56–60</option><option value="65">61–65</option><option value="70">66–70</option><option value="120" data-i18n="cpfAgeOver70">Above 70</option></select></label>
-          <label class="wide sg-cpf-custom-field" hidden><span data-i18n="cpfCustomPercent">Percentage of total CPF to include %</span><input class="sg-cpf-share" type="number" min="0" max="100" step="1"></label>
-          <p class="field-help wide"><span data-i18n="cpfPortionHelp"></span> <a href="https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPFAllocationRatesfromJanuary2026.pdf" target="_blank" rel="noreferrer" data-i18n="cpfAllocationSource">2026 allocation rates</a></p>
+          <p class="field-help"><span data-i18n="cpfAllocationHelp"></span> <a href="https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPFAllocationRatesfromJanuary2026.pdf" target="_blank" rel="noreferrer" data-i18n="cpfAllocationSource">2026 allocation rates</a></p>
         </div>
         <div class="location-fields cn-fields wide">
           <label class="check-label"><input class="cn-bonus-eligible" type="checkbox"><span><span data-i18n="eligibleBonus">Eligible one-time annual bonus</span><small data-i18n="eligibleBonusHelp">For a qualifying lump-sum year-end bonus. The calculator uses the cheaper permitted tax method.</small></span></label>
@@ -339,9 +349,21 @@
   <script>
     const translations = {
       en: {
+        benefitOverview: 'Compare matching benefits', annualCurrency: currency => `${currency} · annual`,
+        whileWorking: 'While working · per year', afterPensionStarts: 'After pension starts',
+        benefitOverviewHelp: 'Cash, housing, retirement savings and healthcare savings are separate columns in the same currency. Pension income is a future annual payment, not part of today’s salary or deposits.',
+        housingSavings: 'Housing savings / year', retirementSavings: 'Retirement savings / year', healthcareSavings: 'Healthcare savings / year',
+        housingHelp: 'Singapore OA deposits versus China 住房公积金 deposits. Includes employee and employer deposits. OA can also be kept for retirement, but is counted once here as housing-capable savings.',
+        retirementDepositsHelp: 'Personal retirement-account deposits: CPF SA/RA versus China’s pension individual account. China’s pooled basic pension is a separate benefit, reflected in the lifetime pension comparison. These deposits are not a complete measure of retirement benefits.',
+        healthcareHelp: 'Personal medical-account deposits: CPF MediSave versus Shanghai’s medical individual account. Insurance coverage and reimbursement rules differ; deposited savings are not a valuation of medical coverage.',
+        cpfShare: percent => `${percent}% of CPF`, cnPensionShare: '养老个人账户 · 8% of social base', cnMedicalShare: '医保个人账户 · 2% of social base',
+        cnSplitUnknown: 'This custom employee social rate does not specify a standard pension/medical split. Those account deposits are not estimated; cash and housing remain available.',
+        pooledInsurance: 'Pooled pension & other insurance', poolHelp: 'Includes pooled pension, medical coverage and other insurance. These premiums are not your personal savings and are not added to cash or housing.',
+        medicalAccountSource: 'Shanghai medical-account rules',
         fxLoading: 'Fetching daily rate…', fxLive: date => `Daily rate · ${date}`,
         fxManual: 'Manual rate', fxUnavailable: 'Update unavailable. Using the current rate.',
         ersSource: '2026 RA funding limit',
+        oaOverviewHelp: 'This choice changes the spending plan below. The overview compares lifetime pensions only, so it excludes OA withdrawals.',
         oaChoice: 'After funding RA up to the limit',
         oaWithdraw: '1. Withdraw the excess as cash and spread it over retirement',
         oaKeep: '2. Keep the excess in OA earning interest and withdraw gradually',
@@ -372,18 +394,16 @@
         savingsAtStop: 'Retirement savings when work stops',
         workPeriod: (start, stop, age) => `Contributions from ${start} to ${stop}: ${stop - start} years. Pension starts at ${age}.`,
         bridgePeriod: (stop, age) => `No salary or new contributions after ${stop}. The ${age - stop} years before pension starts need other savings or income.`,
-        cpfIncluded: 'CPF included in cash + funds', cpfAll: 'All CPF accounts', cpfOaOnly: 'Housing only: Ordinary Account', cpfCustom: 'Custom percentage of total CPF',
-        cpfAgeBand: 'Current CPF age band', cpfAge35: '35 and below', cpfAgeOver70: 'Above 70', cpfCustomPercent: 'Percentage of total CPF to include %',
-        cpfPortionHelp: 'OA is the housing-capable CPF account. Choose OA to compare housing contributions with China\'s housing fund. Changing age band loads standard 2026 contribution rates; rate overrides remain available. This selector changes only the combined comparison, not your CPF deductions or tax relief.',
-        includedFunds: 'Funds included in combined total', cpfOa: 'Ordinary Account / housing', cpfSpecial: 'Special / Retirement Account', cpfMedical: 'MediSave / healthcare',
-        cpfSplitHelp: 'Standard allocation before retirement-sum redirects. For a different actual OA allocation, use a custom percentage. Amounts include employee and employer deposits.',
-        selectedCpfNote: (part, percent, amount) => `CPF included: ${part} · ${percent}% of total CPF = ${amount}`,
-        cashPlusFunds: 'Cash after costs + CPF / housing fund',
-        combinedHelp: 'Annual cash left after costs + the CPF portion selected in each Singapore offer, or employee and employer housing-fund deposits for China. Choose housing-only OA for a housing-to-housing comparison. Fund deposits are restricted; retirement income stays separate.',
-        combinedShortHelp: 'Includes restricted CPF / housing-fund deposits. Retirement income is separate.',
-        retirementIncome: 'Estimated retirement income / year',
+        cpfAgeBand: 'CPF allocation by age', cpfAge35: '35 and below', cpfAgeOver70: 'Above 70',
+        cpfAllocationHelp: 'Housing, retirement and healthcare are split automatically using this age band. Changing it loads standard 2026 contribution rates. No comparison percentage is needed.',
+        cpfOa: 'Ordinary Account / housing', cpfSpecial: 'Special / Retirement Account', cpfMedical: 'MediSave / healthcare',
+        cpfSplitHelp: 'Standard allocation before retirement-sum redirects. Amounts and percentages include employee and employer deposits. OA also has other permitted uses; money spent on housing cannot also fund retirement.',
+        cashPlusFunds: 'Cash after costs + housing savings',
+        combinedHelp: 'Cash after living costs plus housing savings only: Singapore OA versus China 住房公积金. Retirement and healthcare accounts are shown separately. Housing funds have spending restrictions.',
+        combinedShortHelp: 'Adds housing-account deposits only. Retirement and healthcare savings are separate.',
+        retirementIncome: 'Lifetime pension / year',
         retirementUnavailable: 'Not estimated',
-        retirementHelp: 'Singapore shows CPF LIFE plus the selected spending from excess OA savings, until the chosen end age. Shanghai shows its basic and personal-account pension; housing funds remain separate. Salary is excluded. Each offer shows when payments start and which part lasts for life.',
+        retirementHelp: 'Lifetime payments only: CPF LIFE versus China’s basic plus individual-account pension. Salary, new deposits and spending down OA savings are excluded. Optional OA withdrawals remain in the Singapore spending plan below.',
         retirementAssumptions: 'Retirement income estimate & assumptions',
         retirementModelHelp: 'Default work period: 25–50. Contributions stop when work stops. Savings earn interest while kept in their accounts. No inflation adjustment. Pay, wage bases and current rules stay fixed. Cash saved from salary, China\'s housing fund and medical accounts are excluded. These ages affect this projection only.',
         projectionAge: 'Start working / contributing at age', retirementAge: 'Pension payout start age',
@@ -409,8 +429,6 @@
         cashLeft: 'Cash left after costs',
         cashLeftHelp: 'Cash after income tax, employee contributions, living costs and allowances. Enter realistic costs for each offer; zero costs do not compare the cost of living.',
         takeHomeHelp: 'Cash after income tax and employee contributions, before living costs and allowances.',
-        fundContributions: 'CPF / housing-fund contributions',
-        accountsHelp: 'Annual employee + employer CPF or 住房公积金 contributions only. China pension and medical accounts are not included. These restricted funds are separate from cash; interest and future payouts are not modelled.',
         annualDifference: 'Annual difference', averageMonthlyDifference: 'Annual difference ÷ 12', monthlyCashLeft: 'Cash left ÷ 12', addAnotherOffer: 'Add another offer to see the difference.',
         otherMonthlyCosts: 'Other costs / month', annualExpenses: 'One-time expenses / year',
         costsHelp: 'Include transport, utilities and personal spending in other monthly costs; use annual expenses for travel or moving. Enter each cost once, in the offer currency.',
@@ -420,9 +438,21 @@
         title: 'Compensation package comparer', subtitle: 'Compare cash take-home, taxes, living costs, CPF and 住房公积金 for Singapore and Shanghai offers.', profileLabel: 'Default model:', profileText: 'Singapore uses citizen CPF; Shanghai uses a China-local contract. All example inputs are fictional and editable.', fxLabel: '1 SGD in CNY', exportData: 'Export data', importData: 'Import data', addOffer: '+ Add offer', saved: 'Saved automatically', saveUnavailable: 'Browser save unavailable', imported: 'Data imported', importFailed: 'Could not import that file', compare: 'Compare', afterCosts: 'After costs & allowances', cashTakeHome: 'Cash take-home', cashAndAccounts: 'Cash + personal accounts', displayAs: 'Display as', percentageVs: 'Percentage vs', sideBySide: 'Side-by-side', nativeAnnual: 'Native currency · annual', offer: 'Offer', gross: 'Gross', tax: 'Tax', employeeContributions: 'Employee contributions', takeHome: 'Take-home', livingCosts: 'Living costs', allowances: 'Allowances', afterCostsShort: 'After costs', personalAccounts: 'Personal accounts', employerContributions: 'Employer contributions', assumptionsTitle: 'Model assumptions and official sources', singapore: 'Singapore', shanghai: 'Shanghai', monthlyPay: 'Monthly base pay', monthsOfPay: 'Total months of pay', taxStatus: 'Tax status', resident: 'Resident', nonresident: 'Non-resident', eligibleBonus: 'Eligible one-time annual bonus', eligibleBonusHelp: 'For a qualifying lump-sum year-end bonus. The calculator uses the cheaper permitted tax method.', contributionAssumptions: 'Contribution assumptions', otherReliefs: 'Other annual tax reliefs', cpfHelp: 'Uses standard 2026 CPF rates for the selected current age band, for a citizen or third-year PR. Overrides remain available.', sources: 'Sources', overrideCpf: 'Override CPF rates and ceilings', employeeCpf: 'Employee CPF %', employerCpf: 'Employer CPF %', owCeiling: 'Monthly OW ceiling', annualCpfCeiling: 'Annual CPF ceiling', housingFundRate: '住房公积金 rate (you and employer)', otherDeductions: 'Other annual tax deductions', chinaHousingHelp: 'Generic default: 7% each for standard 住房公积金.', whyDefaults: 'Why these defaults?', overrideShanghai: 'Override Shanghai rates and bases', employeeSocial: 'Employee social %', employerSocial: 'Employer social %', socialMin: 'Social base minimum', socialMax: 'Social base maximum', housingMin: '住房公积金 base minimum', housingMax: '住房公积金 base maximum', costsAllowances: 'Living costs & allowances', housingCost: 'Housing cost / month', housingAllowance: 'Company housing allowance / month', foodCost: 'Food cost / week', notes: 'Notes', notesPlaceholder: 'e.g. Health insurance included', allowanceHelp: 'Describe non-cash benefits in Notes. Enter taxable cash allowances as pay.', moveEarlier: 'Move earlier', moveLater: 'Move later', duplicate: 'Duplicate', remove: 'Remove', annualTakeHome: 'Annual take-home', bestAdjusted: 'Best adjusted offer', bestCash: 'Best cash offer', bestTotal: 'Best total-value offer', afterTaxCosts: 'After tax, costs, and allowances', afterTaxDeductions: 'After tax + employee deductions', cashAccountsContext: 'After costs + CPF / 住房公积金 accounts', emptyOffers: 'Add an offer to begin.', noOffers: 'No offers yet.', baseline: 'Baseline', vsBaseline: 'vs baseline', annualCash12: 'Annual cash ÷ 12', averageMonth: 'Average base-pay month', bonusAfterTax: 'Year-end bonus after tax', incomeTax: 'Income tax', yourContributions: 'Your contributions', afterCostsAllowances: 'After living costs & allowances', companyOffsets: 'Company offsets', cpfAccount: 'CPF account', housingFundAccount: '住房公积金 account', you: 'you', employer: 'employer', socialInsurance: 'Social insurance', separateBonus: 'separate bonus', combinedIncome: 'combined income', monthsSplit: (bonus) => `12 monthly salaries + ${bonus} months paid as a separate year-end bonus.`, untitled: 'Untitled offer', copy: 'copy', offerN: n => `Offer ${n}`
       },
       zh: {
+        benefitOverview: '同类福利逐项比较', annualCurrency: currency => `${currency} · 每年`,
+        whileWorking: '工作期间 · 每年', afterPensionStarts: '开始领取养老金后',
+        benefitOverviewHelp: '现金、住房储蓄、退休储蓄及医疗储蓄分列，统一使用所选币种。养老金为未来每年领取的收入，不与当前工资或账户缴纳额相加。',
+        housingSavings: '年度住房储蓄', retirementSavings: '年度退休储蓄', healthcareSavings: '年度医疗储蓄',
+        housingHelp: '比较新加坡OA与中国住房公积金，均计入个人及公司缴纳。OA也可留作退休，但在此只作为可用于住房的储蓄计入一次。',
+        retirementDepositsHelp: '比较退休个人账户缴纳额：CPF SA／RA与中国养老个人账户。中国另有统筹基础养老金，其价值通过终身养老金比较体现。仅比较个人账户新增额不能代表全部养老福利。',
+        healthcareHelp: '比较医疗个人账户缴纳额：CPF MediSave与上海医保个人账户。保障范围及报销规则不同，账户新增额不等于医疗保障的价值。',
+        cpfShare: percent => `总CPF的${percent}%`, cnPensionShare: '养老个人账户 · 社保基数的8%', cnMedicalShare: '医保个人账户 · 社保基数的2%',
+        cnSplitUnknown: '此自定义个人社保比例无法确定标准养老／医保分配，因此暂不估算这两个账户的缴纳额；现金及住房仍可比较。',
+        pooledInsurance: '养老统筹及其他保险', poolHelp: '包括养老统筹、医疗保障及其他保险，不等于个人储蓄，不加到现金或住房储蓄中。',
+        medicalAccountSource: '上海医保个人账户规则',
         fxLoading: '正在获取每日汇率…', fxLive: date => `每日汇率 · ${date}`,
         fxManual: '手动汇率', fxUnavailable: '暂时无法更新，继续使用当前汇率。',
         ersSource: '2026年RA存入上限',
+        oaOverviewHelp: '此选项改变下方支出计划。总览只比较终身养老金，不包含OA提取。',
         oaChoice: 'RA按上限存入后，剩余资金如何处理',
         oaWithdraw: '1. 将剩余资金一次取出，分摊为退休期间的支出',
         oaKeep: '2. 将剩余资金留在OA赚取利息，并逐步提取',
@@ -453,18 +483,16 @@
         savingsAtStop: '停止工作时的退休储蓄',
         workPeriod: (start, stop, age) => `从${start}岁缴费至${stop}岁，共${stop - start}年；${age}岁开始领取养老金。`,
         bridgePeriod: (stop, age) => `${stop}岁后无工资及新增缴费；养老金开始前的${age - stop}年须由其他储蓄或收入支持。`,
-        cpfIncluded: '现金＋账户合计所计入的CPF', cpfAll: '全部CPF账户', cpfOaOnly: '仅住房：普通账户（OA）', cpfCustom: '自定义总CPF计入比例',
-        cpfAgeBand: '当前CPF年龄段', cpfAge35: '35岁及以下', cpfAgeOver70: '70岁以上', cpfCustomPercent: '计入总CPF的比例 %',
-        cpfPortionHelp: 'OA是可用于住房的CPF账户。选择OA可与中国住房公积金比较住房相关缴纳额。改变年龄段会载入2026年标准缴纳比例，仍可手动覆盖。此选择只改变合计比较，不改变CPF实际扣款及税务减免。',
-        includedFunds: '计入合计的账户缴纳额', cpfOa: '普通账户／住房', cpfSpecial: '特别账户／退休账户', cpfMedical: 'MediSave／医疗',
-        cpfSplitHelp: '采用达到退休存款限额后划转前的标准分配。若实际OA分配不同，可自定义比例。金额包含个人与公司缴纳。',
-        selectedCpfNote: (part, percent, amount) => `计入的CPF：${part} · 总CPF的${percent}% = ${amount}`,
-        cashPlusFunds: '扣除成本后现金＋CPF／住房公积金',
-        combinedHelp: '本年扣除成本后现金，加上各新加坡方案所选的CPF部分，或中国方案个人及公司缴纳的住房公积金。可选仅住房OA进行住房相关缴纳额比较。账户资金用途受限，退休收入另列。',
-        combinedShortHelp: '包含用途受限的CPF／住房公积金缴纳额。退休收入另列。',
-        retirementIncome: '预估年度退休收入',
+        cpfAgeBand: '按年龄分配CPF', cpfAge35: '35岁及以下', cpfAgeOver70: '70岁以上',
+        cpfAllocationHelp: '按此年龄段自动拆分住房、退休及医疗。改变年龄段会载入2026年标准缴费比例，无需自行选择计入比较的百分比。',
+        cpfOa: '普通账户／住房', cpfSpecial: '特别账户／退休账户', cpfMedical: 'MediSave／医疗',
+        cpfSplitHelp: '按退休存款划转前的标准分配显示，金额和比例包含个人与公司缴纳。OA也可用于其他获准用途；已用于住房的钱不能同时用于退休。',
+        cashPlusFunds: '扣除成本后现金＋住房储蓄',
+        combinedHelp: '仅将扣除生活成本后现金与住房储蓄相加：新加坡OA对比中国住房公积金。退休及医疗账户另列，住房资金用途受限。',
+        combinedShortHelp: '仅加上住房账户缴纳额；退休及医疗储蓄另列。',
+        retirementIncome: '年度终身养老金',
         retirementUnavailable: '暂不估算',
-        retirementHelp: '新加坡显示CPF LIFE加所选剩余OA储蓄支出，持续至指定结束年龄。上海显示基础及个人账户养老金，住房公积金另列。不计工资。各方案注明开始年龄及终身发放部分。',
+        retirementHelp: '仅比较终身领取的养老金：CPF LIFE对比中国基础养老金加个人账户养老金。不计工资、新缴纳额或逐步花费的OA储蓄。OA提取仍在下方新加坡支出计划中单独测算。',
         retirementAssumptions: '退休收入估算与假设',
         retirementModelHelp: '默认25至50岁工作并缴费，停止工作后不再新增缴费。储蓄留在账户期间按年计息。不调整通胀，工资、缴费基数及现行规则保持固定。不计工资另存的现金、中国住房公积金及医保账户。这里的年龄仅用于退休测算。',
         projectionAge: '开始工作／缴费年龄', retirementAge: '养老金开始领取年龄',
@@ -490,8 +518,6 @@
         cashLeft: '扣除生活成本后现金',
         cashLeftHelp: '扣除个税、个人缴纳和生活成本，并计入补贴后的现金。请填写各方案的实际生活成本；成本为零时，尚未比较两地的生活成本。',
         takeHomeHelp: '扣除个税和个人缴纳后的现金，尚未扣除生活成本或计入补贴。',
-        fundContributions: 'CPF／住房公积金缴纳额',
-        accountsHelp: '仅显示本年个人与公司缴纳的CPF或住房公积金，不包含中国养老和医保个人账户。这些受限资金与现金分开比较；不预测利息或未来养老金。',
         annualDifference: '年度差额', averageMonthlyDifference: '年度差额÷12', monthlyCashLeft: '剩余现金÷12', addAnotherOffer: '请添加另一个方案以比较差额。',
         otherMonthlyCosts: '其他每月支出', annualExpenses: '每年一次性支出',
         costsHelp: '交通、水电和个人消费计入其他每月支出；旅行或搬家计入年度支出。使用方案原币种，每项支出只填写一次。',
@@ -518,7 +544,7 @@
       70: [7.5,9,.0607,.303,.6363], 120: [5,7.5,.08,.08,.84]
     };
     const defaults = {
-      sg: { location: 'sg', monthly: 6000, months: 13, sgTaxStatus: 'resident', sgCpfEligible: true, sgEmployeeRate: 20, sgEmployerRate: 17, sgOwCap: 8000, sgAnnualCap: 102000, sgReliefs: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualExpenses: 0, allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 65, retirementBalance: 0, retirementGrowth: 4, retirementInterestModel: 'nominal', sgOaRetained: 0, sgCpfLifeMonthly: null, sgCpfPayoutMode: 'auto', sgRetirementSum: 440800, sgOaWithdrawalMode: 'withdraw', sgOaEndAge: 80, sgCpfPortion: 'all', sgCpfAgeBand: '35', sgCpfShare: 50 },
+      sg: { location: 'sg', monthly: 6000, months: 13, sgTaxStatus: 'resident', sgCpfEligible: true, sgEmployeeRate: 20, sgEmployerRate: 17, sgOwCap: 8000, sgAnnualCap: 102000, sgReliefs: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualExpenses: 0, allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 65, retirementBalance: 0, retirementGrowth: 4, retirementInterestModel: 'nominal', sgOaRetained: 0, sgCpfLifeMonthly: null, sgCpfPayoutMode: 'auto', sgRetirementSum: 440800, sgOaWithdrawalMode: 'withdraw', sgOaEndAge: 80, sgCpfAgeBand: '35' },
       cn: { location: 'cn', monthly: 30000, months: 13, cnBonusEligible: true, cnEmployeeSocial: 10.5, cnEmployerSocial: 25.7, cnEmployeeHousing: 7, cnEmployerHousing: 7, cnSocialMin: 7546, cnSocialMax: 37731, cnHousingMin: 2740, cnHousingMax: 37302, cnDeductions: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualExpenses: 0, allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 63, retirementBalance: 0, retirementGrowth: 1.5, retirementInterestModel: 'nominal', cnPastPensionYears: 0, cnPastPensionIndex: 1, cnAverageWage: 12577 }
     };
     const comparisonMetrics = {
@@ -526,9 +552,11 @@
       adjustedTotalValue: { label: 'cashPlusFunds', help: 'combinedHelp' },
       retirementIncome: { label: 'retirementIncome', help: 'retirementHelp' },
       takeHome: { label: 'annualTakeHome', help: 'takeHomeHelp' },
-      account: { label: 'fundContributions', help: 'accountsHelp' }
+      housingFund: { label: 'housingSavings', help: 'housingHelp' },
+      retirementDeposits: { label: 'retirementSavings', help: 'retirementDepositsHelp' },
+      healthcareDeposits: { label: 'healthcareSavings', help: 'healthcareHelp' }
     };
-    const normalizeMetric = value => Object.hasOwn(comparisonMetrics, value) ? value : 'adjustedTakeHome';
+    const normalizeMetric = value => value === 'account' ? 'housingFund' : Object.hasOwn(comparisonMetrics, value) ? value : 'adjustedTotalValue';
     const storageKey = 'salary-comparer-v1';
     const numberKeys = new Set(Object.keys(defaults.sg).concat(Object.keys(defaults.cn)).filter(key => typeof defaults.sg[key] === 'number' || typeof defaults.cn[key] === 'number'));
     const normalizeOffer = raw => {
@@ -536,7 +564,6 @@
       const offer = { ...defaults[location], ...raw, location, id: typeof raw?.id === 'string' ? raw.id : crypto.randomUUID(), name: String(raw?.name || t('untitled')) };
       offer.sgCpfEligible = raw?.sgCpfEligible !== false;
       offer.sgCpfLifeMonthly = raw?.sgCpfLifeMonthly === null || raw?.sgCpfLifeMonthly === undefined || raw?.sgCpfLifeMonthly === '' ? null : Number(raw.sgCpfLifeMonthly);
-      offer.sgCpfPortion = ['all', 'oa', 'custom'].includes(raw?.sgCpfPortion) ? raw.sgCpfPortion : 'all';
       offer.sgCpfAgeBand = Object.hasOwn(cpfAgeBands, raw?.sgCpfAgeBand) ? String(raw.sgCpfAgeBand) : '35';
       numberKeys.forEach(key => { if (key in offer) offer[key] = Number.isFinite(Number(offer[key])) ? Number(offer[key]) : defaults[location][key] || 0; });
       if (raw?.retirementInterestModel !== 'nominal') offer.retirementGrowth = defaults[location].retirementGrowth;
@@ -547,7 +574,6 @@
       if (location === 'sg') {
         offer.sgOaWithdrawalMode = raw?.sgOaWithdrawalMode === 'keep' ? 'keep' : 'withdraw';
         if (raw?.sgOaWithdrawalMode === undefined && offer.sgRetirementSum === 220400) offer.sgRetirementSum = defaults.sg.sgRetirementSum;
-        offer.sgCpfShare = Math.min(100, Math.max(0, offer.sgCpfShare));
         if (raw?.sgEmployeeRate === undefined) offer.sgEmployeeRate = cpfAgeBands[offer.sgCpfAgeBand][0];
         if (raw?.sgEmployerRate === undefined) offer.sgEmployerRate = cpfAgeBands[offer.sgCpfAgeBand][1];
       }
@@ -592,7 +618,7 @@
       const allowances = o.housingAllowance * 12;
       const adjustedTakeHome = result.takeHome - annualCosts + allowances;
       const retirement = calculateRetirement(o);
-      return { ...result, annualCosts, allowances, adjustedTakeHome, adjustedTotalValue: adjustedTakeHome + result.includedAccount, retirementIncome: retirement.annual, retirement };
+      return { ...result, annualCosts, allowances, adjustedTakeHome, adjustedTotalValue: adjustedTakeHome + result.housingFund, retirementIncome: o.location === 'sg' ? retirement.cpfAnnual ?? null : retirement.annual, retirement };
     };
 
     function calculateSg(o) {
@@ -614,9 +640,7 @@
       const account = employee + employer;
       const band = cpfAgeBands[Object.hasOwn(cpfAgeBands, o.sgCpfAgeBand) ? o.sgCpfAgeBand : '35'];
       const cpfSpecial = account * band[3], cpfMedical = account * band[4], cpfOa = account - cpfSpecial - cpfMedical;
-      const cpfPercent = o.sgCpfPortion === 'oa' ? band[2] * 100 : o.sgCpfPortion === 'custom' ? Math.min(100, Math.max(0, Number(o.sgCpfShare) || 0)) : 100;
-      const includedAccount = o.sgCpfPortion === 'oa' ? cpfOa : account * cpfPercent / 100;
-      return { gross, tax, employee, employer, takeHome, regularTakeHome: (salary - employeeOrdinary - salaryTax) / 12, bonusTakeHome: bonus - employeeBonus - (tax - salaryTax), account, includedAccount, cpfOa, cpfSpecial, cpfMedical, cpfPercent, employeeSocial: 0, employerSocial: 0, currency: 'SGD', note: `${t('cpfAccount')}: ${t('you')} ${fmt(employee, 'SGD')} + ${t('employer')} ${fmt(employer, 'SGD')} = ${fmt(account, 'SGD')}` };
+      return { gross, tax, employee, employer, takeHome, regularTakeHome: (salary - employeeOrdinary - salaryTax) / 12, bonusTakeHome: bonus - employeeBonus - (tax - salaryTax), account, housingFund: cpfOa, retirementDeposits: cpfSpecial, healthcareDeposits: cpfMedical, cpfOa, cpfSpecial, cpfMedical, otherInsurance: 0, employeeSocial: 0, employerSocial: 0, currency: 'SGD', note: `${t('cpfAccount')}: ${t('you')} ${fmt(employee, 'SGD')} + ${t('employer')} ${fmt(employer, 'SGD')} = ${fmt(account, 'SGD')}` };
     }
 
     function calculateCn(o) {
@@ -637,7 +661,11 @@
       const method = tax === separateTax ? t('separateBonus') : t('combinedIncome');
       const takeHome = gross - employeeSocial - employeeHousing - tax;
       const salaryTax = cnTax(Math.max(0, salary - 60000 - deductions));
-      return { gross, tax, employee: employeeSocial + employeeHousing, employer: employerSocial + employerHousing, takeHome, regularTakeHome: (salary - employeeSocial - employeeHousing - salaryTax) / 12, bonusTakeHome: bonus - (tax - salaryTax), account: employeeHousing + employerHousing, includedAccount: employeeHousing + employerHousing, currency: 'CNY', employeeSocial, employerSocial, employeeHousing, employerHousing, taxMethod: method, note: `${t('housingFundAccount')}: ${t('you')} ${fmt(employeeHousing, 'CNY')} + ${t('employer')} ${fmt(employerHousing, 'CNY')} = ${fmt(employeeHousing + employerHousing, 'CNY')}` };
+      const standardSplit = o.cnEmployeeSocial === 0 || o.cnEmployeeSocial >= 10;
+      const retirementDeposits = standardSplit ? socialBase * paidMonths * (o.cnEmployeeSocial === 0 ? 0 : .08) : null;
+      const healthcareDeposits = standardSplit ? socialBase * paidMonths * (o.cnEmployeeSocial === 0 ? 0 : .02) : null;
+      const otherInsurance = standardSplit ? employeeSocial + employerSocial - retirementDeposits - healthcareDeposits : null;
+      return { gross, tax, employee: employeeSocial + employeeHousing, employer: employerSocial + employerHousing, takeHome, regularTakeHome: (salary - employeeSocial - employeeHousing - salaryTax) / 12, bonusTakeHome: bonus - (tax - salaryTax), account: employeeHousing + employerHousing, housingFund: employeeHousing + employerHousing, retirementDeposits, healthcareDeposits, otherInsurance, currency: 'CNY', employeeSocial, employerSocial, employeeHousing, employerHousing, taxMethod: method, note: `${t('housingFundAccount')}: ${t('you')} ${fmt(employeeHousing, 'CNY')} + ${t('employer')} ${fmt(employerHousing, 'CNY')} = ${fmt(employeeHousing + employerHousing, 'CNY')}` };
     }
 
     function cpfReferenceMonthly(capitalAt55, age) {
@@ -768,7 +796,7 @@
     const fieldMap = {
       '.sg-oa-end-age': 'sgOaEndAge',
       '.retirement-stop-age': 'retirementStopAge', '.sg-cpf-payout-mode': 'sgCpfPayoutMode', '.sg-retirement-sum': 'sgRetirementSum',
-      '.sg-cpf-portion': 'sgCpfPortion', '.sg-cpf-age-band': 'sgCpfAgeBand', '.sg-cpf-share': 'sgCpfShare',
+      '.sg-cpf-age-band': 'sgCpfAgeBand',
       '.retirement-current-age': 'retirementCurrentAge', '.retirement-age': 'retirementAge', '.retirement-balance': 'retirementBalance', '.retirement-growth': 'retirementGrowth', '.sg-cpf-life-monthly': 'sgCpfLifeMonthly', '.sg-oa-retained': 'sgOaRetained', '.cn-past-pension-years': 'cnPastPensionYears', '.cn-past-pension-index': 'cnPastPensionIndex', '.cn-average-wage': 'cnAverageWage',
       '.other-monthly-costs': 'otherMonthlyCosts', '.annual-expenses': 'annualExpenses',
       '.name':'name', '.location':'location', '.monthly':'monthly', '.months':'months', '.sg-tax-status':'sgTaxStatus', '.sg-employee-rate':'sgEmployeeRate', '.sg-employer-rate':'sgEmployerRate', '.sg-ow-cap':'sgOwCap', '.sg-annual-cap':'sgAnnualCap', '.sg-reliefs':'sgReliefs', '.cn-bonus-eligible':'cnBonusEligible', '.cn-employee-social':'cnEmployeeSocial', '.cn-employer-social':'cnEmployerSocial', '.cn-housing-rate':'cnEmployeeHousing', '.cn-social-min':'cnSocialMin', '.cn-social-max':'cnSocialMax', '.cn-housing-min':'cnHousingMin', '.cn-housing-max':'cnHousingMax', '.cn-deductions':'cnDeductions', '.housing-cost':'housingCost', '.housing-allowance':'housingAllowance', '.food-cost':'foodCost', '.allowance-notes':'allowanceNotes', '.sg-cpf-eligible':'sgCpfEligible'
@@ -815,7 +843,6 @@
             } else {
               if (key === 'sgCpfEligible') q(node, '.sg-cpf-overrides').hidden = !target.sgCpfEligible;
               q(node, '.sg-cpf-choice-fields').hidden = target.location !== 'sg' || !target.sgCpfEligible;
-              q(node, '.sg-cpf-custom-field').hidden = target.sgCpfPortion !== 'custom';
               if (key === 'monthly' || key === 'months') q(node, '.bonus-equivalent').textContent = t('monthsSplit', Math.max(0, target.months - 12).toFixed(1).replace('.0', ''));
               renderResult(node, target);
               renderSummary();
@@ -824,7 +851,6 @@
         }
         node.querySelectorAll('.sg-fields').forEach(x => x.hidden = offer.location !== 'sg');
         q(node, '.sg-cpf-choice-fields').hidden = offer.location !== 'sg' || !offer.sgCpfEligible;
-        q(node, '.sg-cpf-custom-field').hidden = offer.sgCpfPortion !== 'custom';
         q(node, '.sg-cpf-overrides').hidden = !offer.sgCpfEligible;
         q(node, '.retirement-settings').open = document.getElementById('compare-metric').value === 'retirementIncome';
         q(node, '.retirement-age').min = offer.location === 'sg' ? 65 : 40;
@@ -874,6 +900,8 @@
 
     function renderResult(node, offer) {
       const r = calculate(offer);
+      const accountAmount = amount => amount === null ? t('retirementUnavailable') : fmt(amount, r.currency);
+      const cpfShare = amount => t('cpfShare', r.account ? (amount / r.account * 100).toFixed(2).replace(/\.00$/, '') : '0');
       q(node, '.result').innerHTML = `
           <div class="net-line"><span>${t('annualTakeHome')}</span><strong>${fmt(r.takeHome, r.currency)}</strong></div>
           <div class="cash-split">
@@ -892,11 +920,14 @@
           <div class="field-help">${t('monthlyCashLeft')}: ${fmt(r.adjustedTakeHome / 12, r.currency)}</div>
           <div class="adjusted-line"><span>${t('cashPlusFunds')}</span><strong>${fmt(r.adjustedTotalValue, r.currency)}</strong></div>
           <p class="field-help">${t('combinedShortHelp')}</p>
-          <p class="field-help">${offer.location === 'sg' ? t('selectedCpfNote', t(offer.sgCpfPortion === 'oa' ? 'cpfOaOnly' : offer.sgCpfPortion === 'custom' ? 'cpfCustom' : 'cpfAll'), r.cpfPercent.toFixed(2).replace(/\.00$/, ''), fmt(r.includedAccount, r.currency)) : `${t('includedFunds')}: ${fmt(r.includedAccount, r.currency)}`}</p>
           <div class="pension-note">
+            <div class="breakdown">
+              <div class="metric"><span>${t('housingSavings')}</span><strong>${accountAmount(r.housingFund)}</strong><span>${offer.location === 'sg' ? `${t('cpfOa')} · ${cpfShare(r.housingFund)}` : t('housingFundAccount')}</span></div>
+              <div class="metric"><span>${t('retirementSavings')}</span><strong>${accountAmount(r.retirementDeposits)}</strong><span>${offer.location === 'sg' ? `${t('cpfSpecial')} · ${cpfShare(r.retirementDeposits)}` : t('cnPensionShare')}</span></div>
+              <div class="metric"><span>${t('healthcareSavings')}</span><strong>${accountAmount(r.healthcareDeposits)}</strong><span>${offer.location === 'sg' ? `${t('cpfMedical')} · ${cpfShare(r.healthcareDeposits)}` : t('cnMedicalShare')}</span></div>
+            </div>
             <p class="account-value">${r.note}</p>
-            ${offer.location === 'sg' ? `<div class="breakdown"><div class="metric"><span>${t('cpfOa')}</span><strong>${fmt(r.cpfOa, r.currency)}</strong></div><div class="metric"><span>${t('cpfSpecial')}</span><strong>${fmt(r.cpfSpecial, r.currency)}</strong></div><div class="metric"><span>${t('cpfMedical')}</span><strong>${fmt(r.cpfMedical, r.currency)}</strong></div></div><p class="field-help">${t('cpfSplitHelp')}</p>` : ''}
-            ${offer.location === 'cn' ? `<p>${t('employeeInsurance')}: ${fmt(r.employeeSocial, r.currency)} · ${t('employerInsurance')}: ${fmt(r.employerSocial, r.currency)}<br>${t('socialPremiumsHelp')}</p>` : ''}
+            ${offer.location === 'sg' ? `<p class="field-help">${t('cpfSplitHelp')}</p>` : `<p>${r.otherInsurance === null ? t('cnSplitUnknown') : `${t('pooledInsurance')}: ${fmt(r.otherInsurance, r.currency)}<br>${t('poolHelp')}`}<br><a href="https://ybj.sh.gov.cn/gfxwj/20260630/dbe0d00f57084f95925e6c6df2f0e15a.html" target="_blank" rel="noreferrer">${t('medicalAccountSource')}</a></p>`}
           </div>`;
       const pension = r.retirement;
       const oaNote = q(node, '.oa-choice-note');
@@ -905,6 +936,7 @@
         oaNote.textContent = t('oaChoiceAvailable', fmt(pension.oaAtDrawStart, r.currency), pension.drawStart);
         if (pension.oaAtDrawStart === 0) oaNote.textContent += ` ${t('oaChoiceEmpty')}`;
         if (offer.sgOaRetained === 0) oaNote.textContent += ` ${t('oaNoneRetained')}`;
+        oaNote.textContent += ` ${t('oaOverviewHelp')}`;
       }
       q(node, '.sg-oa-end-age').min = Math.max(56, offer.retirementAge + 1);
       q(node, '.sg-cpf-manual-field').hidden = offer.location !== 'sg' || offer.sgCpfPayoutMode !== 'manual';
@@ -941,13 +973,13 @@
       const availableValues = values.filter(value => value !== null);
       const min = Math.min(...availableValues, 0), max = Math.max(...availableValues, 0);
       document.getElementById('bars').innerHTML = rows.length ? rows.map((x, i) => {
-        if (values[i] === null) return `<div class="bar-row"><strong>${escapeHtml(x.offer.name)}</strong><p class="field-help">${x.result.retirement.reason === 'pensionYearsShort' ? t('pensionYearsShort', x.result.retirement.service, x.result.retirement.minimum) : t(x.result.retirement.reason)}</p></div>`;
+        if (values[i] === null) return `<div class="bar-row"><strong>${escapeHtml(x.offer.name)}</strong><p class="field-help">${metric !== 'retirementIncome' ? t('cnSplitUnknown') : x.result.retirement.reason === 'pensionYearsShort' ? t('pensionYearsShort', x.result.retirement.service, x.result.retirement.minimum) : t(x.result.retirement.reason)}</p></div>`;
         const position = barPosition(values[i], min, max);
         const percentage = baselineValue === null ? '—' : percentDifference(values[i], baselineValue, i === baselineIndex);
         return `
         <div class="bar-row"><div class="bar-label"><strong>${escapeHtml(x.offer.name)}</strong><small>${t(x.offer.location === 'sg' ? 'singapore' : 'shanghai')}</small></div>
         <div class="track" role="img" style="--zero:${position.zero}%" aria-label="${escapeHtml(x.offer.name)}: ${Math.round(values[i]).toLocaleString()} ${displayCurrency}; ${percentage}"><div class="fill ${x.offer.location}" style="left:${position.left}%;width:${position.width}%"></div></div>
-        <div class="bar-value">${fmt(values[i], displayCurrency)}<small>${percentage}</small></div>${metric === 'adjustedTotalValue' ? `<div class="field-help wide">${t('includedFunds')}: ${fmt(x.result.includedAccount * exchange(x.result), displayCurrency)}${x.offer.location === 'sg' ? ` · ${t(x.offer.sgCpfPortion === 'oa' ? 'cpfOaOnly' : x.offer.sgCpfPortion === 'custom' ? 'cpfCustom' : 'cpfAll')}` : ''}</div>` : ''}${metric === 'retirementIncome' ? `<div class="field-help wide">${x.offer.location === 'sg' ? `${t('sgIncomePeriod', x.result.retirement.age, x.result.retirement.drawEnd)} ${t('cpfAnnualIncome')}: ${fmt(x.result.retirement.cpfAnnual * exchange(x.result), displayCurrency)} · ${t('oaAnnualSpending')}: ${fmt(x.result.retirement.oaAnnual * exchange(x.result), displayCurrency)}` : t('cnPensionAssumption', x.result.retirement.futureYears, fmt(x.result.retirement.socialBase, x.result.currency))}</div>` : ''}</div>`;
+        <div class="bar-value">${fmt(values[i], displayCurrency)}<small>${percentage}</small></div>${metric === 'adjustedTotalValue' ? `<div class="field-help wide">${t(x.offer.location === 'sg' ? 'cpfOa' : 'housingFundAccount')}: +${fmt(x.result.housingFund * exchange(x.result), displayCurrency)}</div>` : ''}${metric === 'retirementIncome' ? `<div class="field-help wide">${x.offer.location === 'sg' ? t('cpfLifePeriod', x.result.retirement.age) : `${t('pensionPeriod', x.result.retirement.age, x.result.retirement.service)} ${t('cnPensionAssumption', x.result.retirement.futureYears, fmt(x.result.retirement.socialBase, x.result.currency))}`}</div>` : ''}</div>`;
       }).join('') : `<div class="empty">${t('emptyOffers')}</div>`;
       document.getElementById('differences').innerHTML = rows.length > 1 ? rows.map((x, i) => {
         if (i === baselineIndex) return '';
@@ -955,7 +987,8 @@
         const difference = values[i] - baselineValue;
         return `<div class="difference-row"><strong>${escapeHtml(x.offer.name)}</strong><div class="headline-number">${difference > 0 ? '+' : ''}${fmt(difference, displayCurrency)}</div>${metric === 'adjustedTakeHome' || metric === 'takeHome' ? `<p class="headline-label">${difference > 0 ? '+' : ''}${fmt(difference / 12, displayCurrency)} · ${t('averageMonthlyDifference')}</p>` : ''}</div>`;
       }).join('') : `<p class="empty">${t(rows.length ? 'addAnotherOffer' : 'noOffers')}</p>`;
-      document.getElementById('comparison-body').innerHTML = rows.map(x => `<tr><td>${escapeHtml(x.offer.name)}</td><td>${fmt(x.result.gross,x.result.currency)}</td><td>${fmt(x.result.tax,x.result.currency)}</td><td>${fmt(x.result.employee,x.result.currency)}</td><td><strong>${fmt(x.result.takeHome,x.result.currency)}</strong></td><td>${fmt(x.result.annualCosts,x.result.currency)}</td><td>${fmt(x.result.allowances,x.result.currency)}</td><td><strong>${fmt(x.result.adjustedTakeHome,x.result.currency)}</strong></td><td>${fmt(x.result.account,x.result.currency)}</td><td>${fmt(x.result.includedAccount,x.result.currency)}</td><td><strong>${fmt(x.result.adjustedTotalValue,x.result.currency)}</strong></td><td>${x.result.retirementIncome === null ? t('retirementUnavailable') : fmt(x.result.retirementIncome,x.result.currency)}</td><td>${fmt(x.result.employeeSocial,x.result.currency)}</td><td>${fmt(x.result.employerSocial,x.result.currency)}</td><td>${fmt(x.result.employer,x.result.currency)}</td></tr>`).join('');
+      document.getElementById('overview-currency').textContent = t('annualCurrency', displayCurrency);
+      document.getElementById('comparison-body').innerHTML = rows.map(x => `<tr><td>${escapeHtml(x.offer.name)}</td>${['adjustedTakeHome', 'housingFund', 'retirementDeposits', 'healthcareDeposits', 'retirementIncome'].map(key => `<td>${x.result[key] === null ? t('retirementUnavailable') : fmt(x.result[key] * exchange(x.result), displayCurrency)}</td>`).join('')}</tr>`).join('');
       saveState();
     }
 
@@ -1062,31 +1095,33 @@
       const cnExample = calculate({ ...defaults.cn, monthly: 40000, months: 16 });
       console.assert(Math.abs(cnExample.adjustedTakeHome - sgExample.adjustedTakeHome * 5.6 + 49203.655) < .01, 'Example cross-currency annual cash difference');
       console.assert(sgExample.account === 37740 && Math.abs(cnExample.account - 62667.36) < .01, 'CPF and housing fund stay separate from cash and social insurance');
-      console.assert(normalizeMetric('employerCost') === 'adjustedTakeHome' && normalizeMetric('__proto__') === 'adjustedTakeHome', 'Removed and unknown metrics default to cash after costs');
-      console.assert(normalizeMetric('account') === 'account', 'Contribution metric survives saving');
-      console.assert(normalizeMetric('adjustedTotalValue') === 'adjustedTotalValue' && normalizeMetric('retirementIncome') === 'retirementIncome', 'Combined and retirement modes survive saving');
-      console.assert(sgExample.adjustedTotalValue === sgExample.adjustedTakeHome + 37740 && Math.abs(cnExample.adjustedTotalValue - cnExample.adjustedTakeHome - 62667.36) < .01, 'Combined totals include only cash after costs and CPF or housing deposits');
-      console.assert(foreign.adjustedTotalValue === foreign.adjustedTakeHome, 'No CPF is added when CPF eligibility is off');
-      const sgHousing = calculate({ ...defaults.sg, monthly: 8000, months: 15, sgCpfPortion: 'oa' });
-      console.assert(Math.abs(sgHousing.includedAccount - 23462.958) < .01 && sgHousing.includedAccount === sgHousing.cpfOa, 'Housing comparison includes the OA share of employee and employer CPF');
-      console.assert(Math.abs(sgHousing.cpfOa + sgHousing.cpfSpecial + sgHousing.cpfMedical - sgHousing.account) < .01, 'OA, SA or RA, and MediSave reconcile to total CPF');
-      console.assert(sgHousing.adjustedTotalValue === sgHousing.adjustedTakeHome + sgHousing.cpfOa && sgHousing.tax === sgExample.tax && sgHousing.employee === sgExample.employee && sgHousing.account === sgExample.account, 'CPF portion changes the comparison but not payroll, tax or total contributions');
-      for (const [share, expected] of [[0,0],[50,18870],[100,37740],[-5,0],[150,37740]]) {
-        const custom = calculate({ ...defaults.sg, monthly: 8000, months: 15, sgCpfPortion: 'custom', sgCpfShare: share });
-        console.assert(custom.includedAccount === expected && custom.tax === sgExample.tax && custom.takeHome === sgExample.takeHome, `Custom CPF share ${share}: bounded comparison without changing tax or cash`);
+      console.assert(normalizeMetric('employerCost') === 'adjustedTotalValue' && normalizeMetric('__proto__') === 'adjustedTotalValue', 'Unknown metrics use the matching cash-and-housing comparison');
+      console.assert(normalizeMetric('account') === 'housingFund', 'Legacy whole-account view migrates to housing savings');
+      for (const metric of Object.keys(comparisonMetrics)) console.assert(normalizeMetric(metric) === metric, 'Valid category views survive saving');
+      console.assert(Math.abs(sgExample.housingFund - 23462.958) < .01 && Math.abs(sgExample.retirementDeposits - 6117.654) < .01 && Math.abs(sgExample.healthcareDeposits - 8159.388) < .01, 'CPF splits into official housing, retirement and healthcare deposits');
+      console.assert(sgExample.adjustedTotalValue === sgExample.adjustedTakeHome + sgExample.housingFund && Math.abs(cnExample.adjustedTotalValue - cnExample.adjustedTakeHome - 62667.36) < .01, 'Cash plus housing compares OA with housing fund only');
+      console.assert(foreign.housingFund === 0 && foreign.retirementDeposits === 0 && foreign.healthcareDeposits === 0 && foreign.adjustedTotalValue === foreign.adjustedTakeHome, 'CPF-off offers have no account deposits');
+      for (const band of Object.keys(cpfAgeBands)) {
+        const split = calculate(normalizeOffer({ location: 'sg', sgCpfAgeBand: band }));
+        console.assert(Math.abs(split.housingFund + split.retirementDeposits + split.healthcareDeposits - split.account) < .01, 'All CPF age-band splits reconcile to total employee and employer CPF');
       }
-      console.assert(calculate({ ...defaults.sg, sgCpfPortion: 'oa', sgCpfEligible: false }).includedAccount === 0, 'Housing portion is zero when CPF eligibility is off');
-      console.assert(cnExample.includedAccount === cnExample.account && calculate({ ...defaults.cn, sgCpfPortion: 'custom', sgCpfShare: 0 }).includedAccount === china.account, 'China continues to include its housing fund only');
-      const olderCpf = calculate(normalizeOffer({ location: 'sg', monthly: 8000, months: 15, sgCpfAgeBand: '60', sgCpfPortion: 'oa' }));
-      console.assert(olderCpf.employee === 18360 && olderCpf.employer === 16320 && Math.abs(olderCpf.includedAccount - 12242.04) < .01, 'Age 56–60 uses its contribution rates and 35.3% OA allocation');
-      const oldestCpf = calculate(normalizeOffer({ location: 'sg', monthly: 8000, months: 15, sgCpfAgeBand: '120', sgCpfPortion: 'oa' }));
-      console.assert(oldestCpf.account === 12750 && Math.abs(oldestCpf.includedAccount - 1020) < .01, 'Above 70 uses its standard contribution and OA allocation rates');
-      const portionRestored = normalizeOffer(JSON.parse(JSON.stringify({ ...defaults.sg, sgCpfPortion: 'custom', sgCpfShare: 50, sgCpfAgeBand: '45' })));
-      console.assert(portionRestored.sgCpfPortion === 'custom' && portionRestored.sgCpfShare === 50 && portionRestored.sgCpfAgeBand === '45', 'CPF portion, custom percentage and age band survive saving and import');
-      console.assert(normalizeOffer({ location: 'sg' }).sgCpfPortion === 'all' && normalizeOffer({ location: 'sg' }).sgCpfAgeBand === '35', 'Older saves retain the all-CPF comparison and original age-band assumption');
-      console.assert(normalizeOffer({ location: 'sg', sgCpfAgeBand: '__proto__', sgCpfPortion: '__proto__' }).sgCpfAgeBand === '35' && normalizeOffer({ location: 'sg', sgCpfPortion: '__proto__' }).sgCpfPortion === 'all', 'Invalid imported CPF selections use valid defaults');
-      console.assert(normalizeOffer({ location: 'sg', sgCpfShare: -10 }).sgCpfShare === 0 && normalizeOffer({ location: 'sg', sgCpfShare: 200 }).sgCpfShare === 100, 'Imported CPF percentages stay within zero to one hundred');
+      for (const portion of ['all', 'oa', 'custom']) {
+        const legacy = calculate(normalizeOffer({ ...defaults.sg, monthly: 8000, months: 15, sgCpfPortion: portion, sgCpfShare: 100 }));
+        console.assert(legacy.adjustedTotalValue === sgExample.adjustedTotalValue && legacy.tax === sgExample.tax && legacy.employee === sgExample.employee && legacy.retirementDeposits === sgExample.retirementDeposits, 'Legacy inclusion preferences cannot mix unmatched accounts or change payroll');
+      }
+      const olderCpf = calculate(normalizeOffer({ location: 'sg', monthly: 8000, months: 15, sgCpfAgeBand: '60' }));
+      console.assert(olderCpf.employee === 18360 && olderCpf.employer === 16320 && Math.abs(olderCpf.housingFund - 12242.04) < .01, 'Age 56–60 uses its contribution rates and 35.3% OA allocation');
+      const oldestCpf = calculate(normalizeOffer({ location: 'sg', monthly: 8000, months: 15, sgCpfAgeBand: '120' }));
+      console.assert(oldestCpf.account === 12750 && Math.abs(oldestCpf.housingFund - 1020) < .01, 'Above 70 uses standard contribution and allocation rates');
+      console.assert(normalizeOffer(JSON.parse(JSON.stringify({ ...defaults.sg, sgCpfAgeBand: '45' }))).sgCpfAgeBand === '45' && normalizeOffer({ location: 'sg', sgCpfAgeBand: '__proto__' }).sgCpfAgeBand === '35', 'Age band survives saving and invalid imports use the default');
       console.assert(normalizeOffer({ location: 'sg', sgCpfAgeBand: '60', sgEmployeeRate: 10, sgEmployerRate: 11 }).sgEmployeeRate === 10, 'Saved contribution-rate overrides are preserved');
+      console.assert(cnExample.housingFund === cnExample.account && Math.abs(cnExample.retirementDeposits - 36221.76) < .01 && Math.abs(cnExample.healthcareDeposits - 9055.44) < .01, 'China housing, 8% pension and 2% medical accounts stay distinct');
+      console.assert(Math.abs(cnExample.retirementDeposits + cnExample.healthcareDeposits + cnExample.otherInsurance - cnExample.employeeSocial - cnExample.employerSocial) < .01, 'China individual accounts and other insurance reconcile to total social premiums');
+      console.assert(calculate({ ...defaults.cn, monthly: 40000, months: 16, cnEmployerSocial: 50 }).retirementDeposits === cnExample.retirementDeposits, 'Employer insurance is excluded from individual pension deposits');
+      const customSocial = calculate({ ...defaults.cn, cnEmployeeSocial: 5 });
+      console.assert(customSocial.retirementDeposits === null && customSocial.healthcareDeposits === null && customSocial.otherInsurance === null && customSocial.housingFund > 0 && Number.isFinite(customSocial.adjustedTotalValue), 'Unspecified custom social splits are unavailable, while cash and housing remain usable');
+      const zeroSocial = calculate({ ...defaults.cn, cnEmployeeSocial: 0 });
+      console.assert(zeroSocial.retirementDeposits === 0 && zeroSocial.healthcareDeposits === 0, 'No employee social premiums means no personal social-account deposits');
       const oneYearCpf = { ...defaults.sg, monthly: 8000, months: 15, retirementCurrentAge: 64, retirementStopAge: 65, retirementAge: 65, retirementGrowth: 0 };
       const cpfProjection = calculateRetirement(oneYearCpf);
       console.assert(cpfProjection.balance === 11220 && cpfProjection.annual === null && cpfProjection.reason === 'cpfReferenceRange', 'A balance below the published reference range is not turned into an invented payout');
@@ -1131,6 +1166,8 @@
       const fullErs = { ...defaults.sg, monthly: 0, retirementCurrentAge: 55, retirementStopAge: 55, retirementAge: 65, retirementBalance: 600000 };
       const cashErs = calculateRetirement(fullErs), keptErs = calculateRetirement({ ...fullErs, sgOaWithdrawalMode: 'keep' });
       console.assert(cashErs.raFunded === 440800 && cashErs.cpfAnnual === 41280 && cashErs.oaAtDrawStart === 159200 && cashErs.oaAnnual === 6368 && cashErs.otherBalance === 95520, 'A 600k pot funds ERS and spreads 159200 of excess cash over 25 years');
+      console.assert(calculate(fullErs).retirementIncome === 41280 && calculate({ ...fullErs, sgOaWithdrawalMode: 'keep' }).retirementIncome === 41280 && cashErs.annual > 41280, 'Lifetime pension overview excludes finite OA spending under either withdrawal choice');
+      console.assert(calculate(defaults.cn).retirementIncome === earlyChina.annual, 'China lifetime pension matches its detailed pension estimate');
       console.assert(keptErs.cpfAnnual === cashErs.cpfAnnual && keptErs.raBalance === cashErs.raBalance && keptErs.oaAnnual > cashErs.oaAnnual && cashErs.annual === cashErs.cpfAnnual + cashErs.oaAnnual, 'The two OA choices affect only savings spending, never the lifelong pension');
       console.assert(Math.abs(159200 * 1.025 ** 25 - keptErs.oaAnnual * (1.025 ** 25 - 1) / .025) < .01, 'Gradual OA withdrawals consume the pot at the chosen end age with 2.5% annual interest');
       const longerLife = calculateRetirement({ ...fullErs, sgOaEndAge: 90 });
@@ -1156,7 +1193,7 @@
         console.assert(legacy.monthly === 8000 && legacy.housingCost === 1000 && legacy.retirementCurrentAge === 25 && legacy.retirementStopAge === 40 && legacy.sgCpfLifeMonthly === 2000, `${location}: migration preserves pay, costs, work period and custom pension quotes`);
         console.assert(calculateRetirement({ ...defaults[location], retirementGrowth: -1 }).reason === 'retirementInputError', `${location}: negative nominal interest is rejected`);
       }
-      console.assert(calculateRetirement({ ...defaults.sg, sgCpfPortion: 'oa' }).annual === earlyCpf.annual, 'Choosing housing-only for current compensation does not alter retirement savings');
+      console.assert(calculateRetirement({ ...defaults.sg, sgCpfPortion: 'oa' }).annual === earlyCpf.annual, 'Legacy inclusion preference does not alter retirement savings');
       for (const location of ['sg', 'cn']) {
         console.assert(calculateRetirement({ ...defaults[location], retirementStopAge: 24 }).reason === 'retirementAgeError' && calculateRetirement({ ...defaults[location], retirementStopAge: 71 }).reason === 'retirementAgeError', `${location}: invalid work periods are rejected`);
         const restored = normalizeOffer(JSON.parse(JSON.stringify(defaults[location])));
