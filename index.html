@@ -274,17 +274,17 @@
             </details>
           </div>
           <div class="simple-settings cn-fields">
-            <label class="wide"><span data-i18n="cnContract">五险一金 model</span><select class="cn-contract"><option value="local" data-i18n="cnContractLocal">China local: 五险一金</option><option value="foreigner" data-i18n="cnContractForeigner">Foreigner: no 五险, company medical insurance</option></select></label>
+            <label class="wide"><span data-i18n="cnContract">五险一金 model</span><select class="cn-contract"><option value="full" data-i18n="cnWithSocial">五险一金</option><option value="noSocial" data-i18n="cnNoSocial">No 五险 (住房公积金 only)</option></select></label>
             <label><span data-i18n="housingFundRate">住房公积金 rate (you and employer)</span><input class="cn-housing-rate" type="number" min="0" max="20" step="1"></label>
             <label><span data-i18n="otherDeductions">Other annual tax deductions</span><input class="cn-deductions" type="number" min="0" step="100"></label>
-            <p class="field-help wide"><span class="cn-local-only" data-i18n="chinaHousingHelp">Generic default: 7% each for standard 住房公积金.</span><span class="cn-foreigner-only" data-i18n="foreignerHousingHelp">No social insurance is paid. 住房公积金 defaults to 12%, matched by the employer.</span> <a href="#assumptions" data-i18n="whyDefaults">Why these defaults?</a></p>
+            <p class="field-help wide"><span class="cn-social-only" data-i18n="chinaHousingHelp">Generic default: 7% each for standard 住房公积金.</span><span class="cn-no-social-only" data-i18n="noSocialHousingHelp">No social insurance is paid. 住房公积金 defaults to 12%, matched by the employer.</span> <a href="#assumptions" data-i18n="whyDefaults">Why these defaults?</a></p>
             <details class="advanced-overrides">
               <summary data-i18n="overrideShanghai">Override Shanghai rates and bases</summary>
               <div class="advanced">
-                <label class="cn-local-only"><span data-i18n="employeeSocial">Employee social %</span><input class="cn-employee-social" type="number" min="0" max="50" step="0.1"></label>
-                <label class="cn-local-only"><span data-i18n="employerSocial">Employer social %</span><input class="cn-employer-social" type="number" min="0" max="60" step="0.1"></label>
-                <label class="cn-local-only"><span data-i18n="socialMin">Social base minimum</span><input class="cn-social-min" type="number" min="0" step="1"></label>
-                <label class="cn-local-only"><span data-i18n="socialMax">Social base maximum</span><input class="cn-social-max" type="number" min="0" step="1"></label>
+                <label class="cn-social-only"><span data-i18n="employeeSocial">Employee social %</span><input class="cn-employee-social" type="number" min="0" max="50" step="0.1"></label>
+                <label class="cn-social-only"><span data-i18n="employerSocial">Employer social %</span><input class="cn-employer-social" type="number" min="0" max="60" step="0.1"></label>
+                <label class="cn-social-only"><span data-i18n="socialMin">Social base minimum</span><input class="cn-social-min" type="number" min="0" step="1"></label>
+                <label class="cn-social-only"><span data-i18n="socialMax">Social base maximum</span><input class="cn-social-max" type="number" min="0" step="1"></label>
                 <label><span data-i18n="housingMin">住房公积金 base minimum</span><input class="cn-housing-min" type="number" min="0" step="10"></label>
                 <label><span data-i18n="housingMax">住房公积金 base maximum</span><input class="cn-housing-max" type="number" min="0" step="1"></label>
               </div>
@@ -437,10 +437,10 @@
         annualDifference: 'Annual difference', averageMonthlyDifference: 'Annual difference ÷ 12', monthlyCashLeft: 'Cash left ÷ 12', addAnotherOffer: 'Add another offer to see the difference.',
         otherMonthlyCosts: 'Other costs / month', annualExpenses: 'One-time expenses / year',
         addAnnualItem: '+ Add expense', annualItemName: 'Name, e.g. Travel', annualItemAmount: 'Amount per year', removeAnnualItem: 'Remove expense',
-        cnContract: '五险一金 model', cnContractLocal: 'China local: 五险一金', cnContractForeigner: 'Foreigner: no 五险, company medical insurance',
-        foreignerHousingHelp: 'No social insurance is paid. 住房公积金 defaults to 12%, matched by the employer.',
-        foreignerInsurance: 'No Shanghai social insurance in this model. Company commercial medical insurance is a benefit; it is not added to cash or savings.',
-        noPensionForeigner: 'No Shanghai pension: this model pays no social insurance.',
+        cnContract: '五险一金 model', cnWithSocial: '五险一金', cnNoSocial: 'No 五险 (住房公积金 only)',
+        noSocialHousingHelp: 'No social insurance is paid. 住房公积金 defaults to 12%, matched by the employer.',
+        noSocialInsurance: 'No Shanghai social insurance in this model. Company commercial medical insurance, if any, is a benefit; it is not added to cash or savings.',
+        noPensionNoSocial: 'No Shanghai pension: this model pays no social insurance.',
         costsHelp: 'Include transport, utilities and personal spending in other monthly costs; use annual expenses for travel or moving. Enter each cost once, in the offer currency.',
         employeeInsurance: 'Employee social insurance', employerInsurance: 'Employer social insurance',
         socialPremiumsHelp: 'Social insurance premiums support pension, medical and other benefits. They are not an individual-account balance.',
@@ -531,10 +531,10 @@
         annualDifference: '年度差额', averageMonthlyDifference: '年度差额÷12', monthlyCashLeft: '剩余现金÷12', addAnotherOffer: '请添加另一个方案以比较差额。',
         otherMonthlyCosts: '其他每月支出', annualExpenses: '每年一次性支出',
         addAnnualItem: '+ 添加支出', annualItemName: '名称，例如：旅行', annualItemAmount: '每年金额', removeAnnualItem: '删除支出',
-        cnContract: '五险一金模式', cnContractLocal: '本地员工：五险一金', cnContractForeigner: '外籍员工：无五险，公司商业医疗保险',
-        foreignerHousingHelp: '不缴纳社会保险。住房公积金默认12%，公司同比例缴纳。',
-        foreignerInsurance: '此模式不缴纳上海社会保险。公司商业医疗保险属于福利，不计入现金或储蓄。',
-        noPensionForeigner: '无上海养老金：此模式不缴纳社会保险。',
+        cnContract: '五险一金模式', cnWithSocial: '五险一金', cnNoSocial: '无五险（仅住房公积金）',
+        noSocialHousingHelp: '不缴纳社会保险。住房公积金默认12%，公司同比例缴纳。',
+        noSocialInsurance: '此模式不缴纳上海社会保险。公司商业医疗保险（如有）属于福利，不计入现金或储蓄。',
+        noPensionNoSocial: '无上海养老金：此模式不缴纳社会保险。',
         costsHelp: '交通、水电和个人消费计入其他每月支出；旅行或搬家计入年度支出。使用方案原币种，每项支出只填写一次。',
         employeeInsurance: '个人社保缴费', employerInsurance: '公司社保缴费',
         socialPremiumsHelp: '社保缴费用于养老、医疗等保障，不等于个人账户余额。',
@@ -560,7 +560,7 @@
     };
     const defaults = {
       sg: { location: 'sg', monthly: 6000, months: 13, sgTaxStatus: 'resident', sgCpfEligible: true, sgEmployeeRate: 20, sgEmployerRate: 17, sgOwCap: 8000, sgAnnualCap: 102000, sgReliefs: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualItems: [], allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 65, retirementBalance: 0, retirementGrowth: 4, retirementInterestModel: 'nominal', sgOaRetained: 0, sgCpfLifeMonthly: null, sgCpfPayoutMode: 'auto', sgRetirementSum: 440800, sgOaWithdrawalMode: 'withdraw', sgOaEndAge: 80, sgCpfAgeBand: '35' },
-      cn: { location: 'cn', monthly: 30000, months: 13, cnBonusEligible: true, cnContract: 'local', cnEmployeeSocial: 10.5, cnEmployerSocial: 25.7, cnEmployeeHousing: 7, cnEmployerHousing: 7, cnSocialMin: 7546, cnSocialMax: 37731, cnHousingMin: 2740, cnHousingMax: 37302, cnDeductions: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualItems: [], allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 63, retirementBalance: 0, retirementGrowth: 1.5, retirementInterestModel: 'nominal', cnPastPensionYears: 0, cnPastPensionIndex: 1, cnAverageWage: 12577 }
+      cn: { location: 'cn', monthly: 30000, months: 13, cnBonusEligible: true, cnContract: 'full', cnEmployeeSocial: 10.5, cnEmployerSocial: 25.7, cnEmployeeHousing: 7, cnEmployerHousing: 7, cnSocialMin: 7546, cnSocialMax: 37731, cnHousingMin: 2740, cnHousingMax: 37302, cnDeductions: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualItems: [], allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 63, retirementBalance: 0, retirementGrowth: 1.5, retirementInterestModel: 'nominal', cnPastPensionYears: 0, cnPastPensionIndex: 1, cnAverageWage: 12577 }
     };
     const comparisonMetrics = {
       adjustedTakeHome: { label: 'cashLeft', help: 'cashLeftHelp' },
@@ -595,7 +595,7 @@
       if (location === 'cn' && offer.cnSocialMin === 7460) offer.cnSocialMin = 7546;
       if (location === 'cn' && offer.cnSocialMax === 37302) offer.cnSocialMax = 37731;
       offer.cnBonusEligible = Boolean(offer.cnBonusEligible);
-      offer.cnContract = raw?.cnContract === 'foreigner' ? 'foreigner' : 'local';
+      offer.cnContract = ['noSocial', 'foreigner'].includes(raw?.cnContract) ? 'noSocial' : 'full';
       const legacyAnnual = Number(raw?.annualExpenses);
       offer.annualItems = Array.isArray(raw?.annualItems) ? raw.annualItems.map(x => ({ name: String(x?.name ?? ''), amount: Number.isFinite(Number(x?.amount)) ? Number(x.amount) : 0 })) : legacyAnnual > 0 ? [{ name: '', amount: legacyAnnual }] : [];
       delete offer.annualExpenses;
@@ -632,8 +632,8 @@
       return Math.max(0, bonus * rate - quick);
     };
     const calculate = o => {
-      // Foreigner model: no social insurance; housing fund only.
-      const input = o.location === 'cn' && o.cnContract === 'foreigner' ? { ...o, cnEmployeeSocial: 0, cnEmployerSocial: 0 } : o;
+      // No-五险 model: housing fund only.
+      const input = o.location === 'cn' && o.cnContract === 'noSocial' ? { ...o, cnEmployeeSocial: 0, cnEmployerSocial: 0 } : o;
       const result = input.location === 'sg' ? calculateSg(input) : calculateCn(input);
       const annualItems = (o.annualItems || []).reduce((sum, item) => sum + Math.max(0, Number(item.amount) || 0), 0);
       const annualCosts = o.housingCost * 12 + o.foodCost * 52 + Math.max(0, Number(o.otherMonthlyCosts) || 0) * 12 + annualItems;
@@ -754,7 +754,7 @@
         const cpfAnnual = o.sgCpfPayoutMode === 'manual' ? o.sgCpfLifeMonthly * 12 : automaticMonthly === null ? null : automaticMonthly * 12;
         return cpfAnnual === null ? { ...context, cpfAnnual, annual: null, reason: 'cpfReferenceRange' } : { ...context, cpfAnnual, annual: cpfAnnual + oaAnnual };
       }
-      if (o.cnContract === 'foreigner') return { annual: null, reason: 'noPensionForeigner' };
+      if (o.cnContract === 'noSocial') return { annual: null, reason: 'noPensionNoSocial' };
       if (!Number.isFinite(o.cnAverageWage) || o.cnAverageWage <= 0 || !Number.isFinite(o.cnPastPensionYears) || o.cnPastPensionYears < 0 || o.cnPastPensionYears > start - 16 || !Number.isFinite(o.cnPastPensionIndex) || o.cnPastPensionIndex < 0 || o.cnPastPensionIndex > 3) return { annual: null, reason: 'retirementInputError' };
       const pensionRate = Math.min(8, Math.max(0, o.cnEmployeeSocial)) / 100;
       const futureYears = o.monthly > 0 && pensionRate > 0 ? stop - start : 0;
@@ -864,7 +864,7 @@
               Object.assign(target, defaults[target.location], { id: target.id, name: target.name, location: target.location });
               render();
             } else if (key === 'cnContract') {
-              target.cnEmployeeHousing = target.cnEmployerHousing = target.cnContract === 'foreigner' ? 12 : defaults.cn.cnEmployeeHousing;
+              target.cnEmployeeHousing = target.cnEmployerHousing = target.cnContract === 'noSocial' ? 12 : defaults.cn.cnEmployeeHousing;
               render();
             } else {
               if (key === 'sgCpfEligible') q(node, '.sg-cpf-overrides').hidden = !target.sgCpfEligible;
@@ -904,9 +904,9 @@
           renderSummary();
         });
         node.querySelectorAll('.cn-fields').forEach(x => x.hidden = offer.location !== 'cn');
-        const foreigner = offer.cnContract === 'foreigner';
-        node.querySelectorAll('.cn-local-only').forEach(x => x.hidden = foreigner);
-        node.querySelectorAll('.cn-foreigner-only').forEach(x => x.hidden = !foreigner);
+        const noSocial = offer.cnContract === 'noSocial';
+        node.querySelectorAll('.cn-social-only').forEach(x => x.hidden = noSocial);
+        node.querySelectorAll('.cn-no-social-only').forEach(x => x.hidden = !noSocial);
         const renderAnnualItems = () => {
           const list = q(node, '.annual-item-list');
           list.innerHTML = '';
@@ -985,7 +985,7 @@
               <div class="metric"><span>${t('healthcareSavings')}</span><strong>${accountAmount(r.healthcareDeposits)}</strong><span>${offer.location === 'sg' ? `${t('cpfMedical')} · ${cpfShare(r.healthcareDeposits)}` : t('cnMedicalShare')}</span></div>
             </div>
             <p class="account-value">${r.note}</p>
-            ${offer.location === 'sg' ? `<p class="field-help">${t('cpfSplitHelp')}</p>` : offer.cnContract === 'foreigner' ? `<p>${t('foreignerInsurance')}</p>` : `<p>${r.otherInsurance === null ? t('cnSplitUnknown') : `${t('pooledInsurance')}: ${fmt(r.otherInsurance, r.currency)}<br>${t('poolHelp')}`}<br><a href="https://ybj.sh.gov.cn/gfxwj/20260630/dbe0d00f57084f95925e6c6df2f0e15a.html" target="_blank" rel="noreferrer">${t('medicalAccountSource')}</a></p>`}
+            ${offer.location === 'sg' ? `<p class="field-help">${t('cpfSplitHelp')}</p>` : offer.cnContract === 'noSocial' ? `<p>${t('noSocialInsurance')}</p>` : `<p>${r.otherInsurance === null ? t('cnSplitUnknown') : `${t('pooledInsurance')}: ${fmt(r.otherInsurance, r.currency)}<br>${t('poolHelp')}`}<br><a href="https://ybj.sh.gov.cn/gfxwj/20260630/dbe0d00f57084f95925e6c6df2f0e15a.html" target="_blank" rel="noreferrer">${t('medicalAccountSource')}</a></p>`}
           </div>`;
       const pension = r.retirement;
       const oaNote = q(node, '.oa-choice-note');
@@ -1277,12 +1277,12 @@
         console.assert(calculate({ ...offer, annualItems: [{ name: 'x', amount: -100 }] }).annualCosts === base.annualCosts, `${location}: annual expenses cannot add income`);
       }
       {
-        const foreigner = calculate({ ...defaults.cn, cnContract: 'foreigner', cnEmployeeHousing: 12, cnEmployerHousing: 12 });
+        const noSocial = calculate({ ...defaults.cn, cnContract: 'noSocial', cnEmployeeHousing: 12, cnEmployerHousing: 12 });
         const housingBase = clamp(defaults.cn.monthly, defaults.cn.cnHousingMin, defaults.cn.cnHousingMax);
-        console.assert(foreigner.employeeSocial === 0 && foreigner.employerSocial === 0 && foreigner.employer === foreigner.employerHousing, 'Foreigner model pays no social insurance');
-        console.assert(foreigner.employee === housingBase * 12 * 12 / 100 && foreigner.housingFund === foreigner.employee * 2, 'Foreigner model: matching 12% housing fund');
-        console.assert(foreigner.retirementIncome === null && foreigner.retirement.reason === 'noPensionForeigner', 'Foreigner model has no Shanghai pension');
-        console.assert(normalizeOffer({ location: 'cn' }).cnContract === 'local' && normalizeOffer({ location: 'cn', cnContract: 'bogus' }).cnContract === 'local', 'Older and invalid saves use the local model');
+        console.assert(noSocial.employeeSocial === 0 && noSocial.employerSocial === 0 && noSocial.employer === noSocial.employerHousing, 'No-五险 model pays no social insurance');
+        console.assert(noSocial.employee === housingBase * 12 * 12 / 100 && noSocial.housingFund === noSocial.employee * 2, 'No-五险 model: matching 12% housing fund');
+        console.assert(noSocial.retirementIncome === null && noSocial.retirement.reason === 'noPensionNoSocial', 'No-五险 model has no Shanghai pension');
+        console.assert(normalizeOffer({ location: 'cn' }).cnContract === 'full' && normalizeOffer({ location: 'cn', cnContract: 'bogus' }).cnContract === 'full' && normalizeOffer({ location: 'cn', cnContract: 'foreigner' }).cnContract === 'noSocial', 'Older and invalid saves use the local model');
       }
     }
     if (savedState?.settings) {
