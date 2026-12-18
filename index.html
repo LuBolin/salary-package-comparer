@@ -125,6 +125,22 @@
     .check-label { display: flex; align-items: flex-start; gap: 9px; color: var(--text); font-size: 13px; letter-spacing: 0; }
     .check-label input { width: auto; margin-top: 3px; }
     .check-label small { display: block; margin-top: 3px; color: var(--muted); font-weight: 400; }
+    .cn-relief { border-top: 1px solid var(--line); padding-top: 12px; }
+    .cn-relief .field-help { margin: 0; }
+    .cn-relief .simple-settings + .field-help { margin-top: 8px; }
+    .cn-relief a { color: var(--accent); }
+    .cn-relief input:disabled { opacity: .55; }
+    .cn-item { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .cn-item-head, .cn-trips { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+    .cn-item-head { min-height: 30px; flex-wrap: wrap; }
+    .cn-item-head label { display: flex; align-items: center; flex-shrink: 0; font-weight: 400; }
+    .cn-item-head input[type=number] { width: 55px; padding: 4px 6px; border-radius: 7px; }
+    .cn-item-head input[type=checkbox] { width: auto; }
+    .cn-item-title { color: var(--muted); font-size: 12px; font-weight: 650; }
+    .cn-item input { min-width: 0; font-size: 13px; }
+    .cn-item .field-help { line-height: 1.35; }
+    .cn-item input::placeholder { color: var(--muted); }
+    .cn-relief-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 650; }
     .source-quote { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent-soft) 35%, transparent); color: var(--muted); font-size: 12px; }
     .source-quote a { color: var(--accent); }
     .cash-split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
@@ -258,6 +274,28 @@
         <div class="location-fields cn-fields wide">
           <label class="check-label"><input class="cn-bonus-eligible" type="checkbox"><span><span data-i18n="eligibleBonus">Eligible one-time annual bonus</span><small data-i18n="eligibleBonusHelp">For a qualifying lump-sum year-end bonus. The calculator uses the cheaper permitted tax method.</small></span></label>
           <blockquote class="source-quote" lang="zh-CN">上海税务原文：“上述一次性奖金也包括年终加薪、实行年薪制和绩效工资办法的单位根据考核情况兑现的年薪和绩效工资。” “在一个纳税年度内，对每一个纳税人，该计税办法只允许采用一次。” <a href="https://shanghai.chinatax.gov.cn/zcfw/rdwd/202501/t474844.html" target="_blank" rel="noreferrer">查看原文</a></blockquote>
+        </div>
+        <div class="cn-fields wide cn-relief">
+          <label class="check-label"><input type="checkbox" class="cn-relief-enabled"><span data-i18n="cnReliefTitle"></span></label>
+          <div class="cn-relief-options simple-settings" hidden>
+            <label class="wide"><span data-i18n="cnReliefChoice"></span>
+              <select class="cn-relief-mode">
+                <option value="allowances" data-i18n="cnExemptAllowances"></option>
+                <option value="deductions" data-i18n="cnSpecialDeductions"></option>
+              </select>
+            </label>
+            <p class="field-help wide"><span data-i18n="cnReliefPolicy"></span> <a href="https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202308/t468458.html" target="_blank" rel="noreferrer" data-i18n="cnPolicySource"></a></p>
+            <div class="wide cn-allowances">
+              <p class="field-help"><span data-i18n="cnAllowanceHelp"></span> <a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5199061/content.html" target="_blank" rel="noreferrer" data-i18n="cnAllowanceRules"></a></p>
+              <div class="simple-settings"></div>
+            </div>
+            <div class="wide cn-deduction-items">
+              <p class="field-help"><span data-i18n="cnDeductionHelp"></span> <a href="https://shanxi.chinatax.gov.cn/web/detail/sx-11400-548-1816078" target="_blank" rel="noreferrer" data-i18n="cnDeductionList"></a></p>
+              <div class="simple-settings"></div>
+              <p class="field-help" data-i18n="cnHousingChoice"></p>
+            </div>
+            <output class="wide cn-relief-total"></output>
+          </div>
         </div>
         <details>
           <summary data-i18n="contributionAssumptions">Contribution assumptions</summary>
@@ -436,6 +474,32 @@
         annualDifference: 'Annual difference', averageMonthlyDifference: 'Annual difference ÷ 12', monthlyCashLeft: 'Cash left ÷ 12', addAnotherOffer: 'Add another offer to see the difference.',
         otherMonthlyCosts: 'Other costs / month', annualExpenses: 'One-time expenses / year',
         addAnnualItem: '+ Add expense', annualItemName: 'Name, e.g. Travel', annualItemAmount: 'Amount per year', removeAnnualItem: 'Remove expense',
+        cnReliefTitle: 'Tax relief for foreign employees', cnReliefChoice: 'Tax treatment for the year',
+        cnExemptAllowances: 'Tax-exempt allowances (8)', cnSpecialDeductions: 'Special additional deductions (7)',
+        cnReliefPolicy: 'Foreign nationals with Chinese tax residency choose once per tax year.',
+        cnPolicySource: 'Policy through 31 Dec 2027',
+        cnAllowanceHelp: 'Enter annual CNY amounts included in pay. Keep receipts. Employer limits apply.',
+        cnDeductionHelp: 'Enter your annual share in CNY. Exclude amounts already claimed elsewhere.',
+        cnAllowanceRules: 'Eligibility and documentation', cnDeductionList: 'Deduction categories',
+        cnHousingChoice: 'Claim either rent or mortgage interest.',
+        cnHousingConflict: 'Both housing amounts are excluded until you clear one.',
+        cnSalaryCap: 'Capped at annual base pay', cnReliefSum: 'Annual total', cnTaxSaved: 'Annual tax saved',
+        cnMonths: 'Months', cnChildren: 'Children', cnPeople: 'People', cnShared: 'Has siblings',
+        cnTripOne: 'Trip 1', cnTripTwo: 'Trip 2', cnMax: amount => 'Up to ¥' + amount,
+        cnHousingBenefitHint: 'Local rent only. Excludes utilities and local homeowners.',
+        cnMealsHint: 'Dining only, up to ¥10,000/month. No groceries.',
+        cnLaundryHint: 'Garment cleaning only.', cnRelocationHint: 'International move to start or leave the job.',
+        cnTravelHint: 'Documented business trips only.', cnHomeVisitsHint: 'Up to 2 trips/year. Employee only, economy flights, no lodging.',
+        cnLanguageHint: 'Courses in China, excluding books.', cnSchoolFeesHint: 'Tuition in China, kindergarten through high school.',
+        cnChildEducationHint: '¥2,000/month per child.', cnChildCareHint: '¥2,000/month per child under 3.',
+        cnContinuingEducationHint: 'Degree study ¥400/month plus eligible certification ¥3,600/year.',
+        cnMedicalHint: 'Eligible costs above ¥15,000, up to ¥80,000/person/year.',
+        cnMortgageHint: 'First home, ¥1,000/month for up to 240 months.', cnRentHint: 'Shanghai, ¥1,500/month without a local home.',
+        cnElderCareHint: 'Age 60+. ¥3,000/month or up to ¥1,500 with siblings.',
+        cnHousingBenefit: 'Housing', cnMeals: 'Meals', cnLaundry: 'Laundry', cnRelocation: 'Relocation',
+        cnTravel: 'Business travel', cnHomeVisits: 'Home leave travel', cnLanguage: 'Language training', cnSchoolFees: 'Children’s education fees',
+        cnChildEducation: 'Children’s education', cnContinuingEducation: 'Continuing education', cnMedical: 'Serious illness expenses',
+        cnMortgage: 'Home loan interest', cnRent: 'Housing rent', cnElderCare: 'Elderly support', cnChildCare: 'Childcare under age 3',
         cnContract: '五险一金 model', cnWithSocial: '五险一金', cnNoSocial: 'No 五险 (住房公积金 only)',
         noSocialHousingHelp: 'No social insurance is paid. 住房公积金 defaults to 12%, matched by the employer.',
         noSocialInsurance: 'No Shanghai social insurance in this model. Company commercial medical insurance, if any, is a benefit; it is not added to cash or savings.',
@@ -528,6 +592,31 @@
         annualDifference: '年度差额', averageMonthlyDifference: '年度差额÷12', monthlyCashLeft: '剩余现金÷12', addAnotherOffer: '请添加另一个方案以比较差额。',
         otherMonthlyCosts: '其他每月支出', annualExpenses: '每年一次性支出',
         addAnnualItem: '+ 添加支出', annualItemName: '名称，例如：旅行', annualItemAmount: '每年金额', removeAnnualItem: '删除支出',
+        cnReliefTitle: '外籍人员免税政策', cnReliefChoice: '本年度适用方式',
+        cnExemptAllowances: '免税补贴（8项）', cnSpecialDeductions: '专项附加扣除（7项）',
+        cnReliefPolicy: '外籍居民个人每个纳税年度只能选一种方式。', cnPolicySource: '政策有效至2027年12月31日',
+        cnAllowanceHelp: '填写工资内的年度金额（元），按公司限额计算，需留存票据。',
+        cnDeductionHelp: '填写本人分摊后的全年扣除额（元），请勿重复扣除。',
+        cnAllowanceRules: '免税条件与凭证要求', cnDeductionList: '扣除项目清单',
+        cnHousingChoice: '住房租金与房贷利息二选一。',
+        cnHousingConflict: '住房租金和贷款利息暂未计入，请清空其中一项。',
+        cnSalaryCap: '已按全年基本工资封顶', cnReliefSum: '年度合计', cnTaxSaved: '预计全年节税',
+        cnMonths: '月数', cnChildren: '子女人数', cnPeople: '人数', cnShared: '非独生子女',
+        cnTripOne: '第1次', cnTripTwo: '第2次', cnMax: amount => '最高 ¥' + amount,
+        cnHousingBenefitHint: '工作地无自有住房，仅限房租，不含水电燃气。',
+        cnMealsHint: '餐饮每月最多 ¥10,000，不含超市、便利店购物。',
+        cnLaundryHint: '仅限衣物清洗。', cnRelocationHint: '仅限入职或离职时的跨境搬迁。',
+        cnTravelHint: '境内外公务出差，需凭证。', cnHomeVisitsHint: '本人每年最多 2 次，机票限经济舱，不含住宿。',
+        cnLanguageHint: '境内语言培训，不含教材。', cnSchoolFeesHint: '境内幼儿园至高中，仅限学费。',
+        cnChildEducationHint: '每名子女每月 ¥2,000。', cnChildCareHint: '每名未满 3 岁的婴幼儿每月 ¥2,000。',
+        cnContinuingEducationHint: '学历教育每月 ¥400，职业资格取证当年 ¥3,600。',
+        cnMedicalHint: '医保内自付超过 ¥15,000 的部分，每人每年最多 ¥80,000。',
+        cnMortgageHint: '首套房贷每月 ¥1,000，最长 240 个月。', cnRentHint: '上海无自有住房，每月 ¥1,500。',
+        cnElderCareHint: '老人年满 60 岁，每月 ¥3,000，非独生子女每人每月最多 ¥1,500。',
+        cnHousingBenefit: '住房补贴', cnMeals: '伙食补贴', cnLaundry: '洗衣费', cnRelocation: '搬迁费',
+        cnTravel: '境内外出差补贴', cnHomeVisits: '探亲费', cnLanguage: '语言训练费', cnSchoolFees: '子女教育费',
+        cnChildEducation: '子女教育', cnContinuingEducation: '继续教育', cnMedical: '大病医疗',
+        cnMortgage: '住房贷款利息', cnRent: '住房租金', cnElderCare: '赡养老人', cnChildCare: '3岁以下婴幼儿照护',
         cnContract: '五险一金模式', cnWithSocial: '五险一金', cnNoSocial: '无五险（仅住房公积金）',
         noSocialHousingHelp: '不缴纳社会保险。住房公积金默认12%，公司同比例缴纳。',
         noSocialInsurance: '此模式不缴纳上海社会保险。公司商业医疗保险（如有）属于福利，不计入现金或储蓄。',
@@ -555,9 +644,37 @@
       60: [18,16,.353,.3382,.3088], 65: [12.5,12.5,.14,.44,.42],
       70: [7.5,9,.0607,.303,.6363], 120: [5,7.5,.08,.08,.84]
     };
+    const cnReliefItems = {
+      allowances: ['cnHousingBenefit', 'cnMeals', 'cnLaundry', 'cnRelocation', 'cnTravel', 'cnHomeVisits', 'cnLanguage', 'cnSchoolFees'],
+      deductions: ['cnChildEducation', 'cnContinuingEducation', 'cnMedical', 'cnMortgage', 'cnRent', 'cnElderCare', 'cnChildCare']
+    };
+    const cnReliefKeys = [...Object.values(cnReliefItems).flat(), 'cnSecondVisit'];
+    const cnUnits = {
+      cnMeals: 'cnMonths', cnChildEducation: 'cnChildren', cnChildCare: 'cnChildren', cnMedical: 'cnPeople'
+    };
+    const cnCountKeys = Object.keys(cnUnits).map(key => key + 'Count');
+    const cnLimits = {
+      cnMeals: o => 10000 * o.cnMealsCount,
+      cnChildEducation: o => 24000 * o.cnChildEducationCount,
+      cnChildCare: o => 24000 * o.cnChildCareCount,
+      cnMedical: o => 80000 * o.cnMedicalCount,
+      cnContinuingEducation: () => 4800 + 3600,
+      cnMortgage: () => 12000,
+      cnRent: () => 18000,
+      cnElderCare: o => o.cnShared ? 18000 : 36000
+    };
+    function cnCount(key, value) {
+      return Math.min(key === 'cnMealsCount' ? 12 : Number.MAX_SAFE_INTEGER, Math.max(1, Math.floor(value || 1)));
+    }
+    function cnAmount(o, key) {
+      return Math.min(cnLimits[key]?.(o) ?? Infinity, Math.max(0, o[key] || 0));
+    }
     const defaults = {
       sg: { location: 'sg', monthly: 6000, months: 13, sgTaxStatus: 'resident', sgCpfEligible: true, sgEmployeeRate: 20, sgEmployerRate: 17, sgOwCap: 8000, sgAnnualCap: 102000, sgReliefs: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualItems: [], allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 65, retirementBalance: 0, retirementGrowth: 4, retirementInterestModel: 'nominal', sgOaRetained: 0, sgCpfLifeMonthly: null, sgCpfPayoutMode: 'auto', sgRetirementSum: 440800, sgOaWithdrawalMode: 'withdraw', sgOaEndAge: 80, sgCpfAgeBand: '35' },
-      cn: { location: 'cn', monthly: 30000, months: 13, cnBonusEligible: true, cnContract: 'full', cnEmployeeSocial: 10.5, cnEmployerSocial: 25.7, cnEmployeeHousing: 12, cnEmployerHousing: 12, cnSocialMin: 7546, cnSocialMax: 37731, cnHousingMin: 2740, cnHousingMax: 37302, cnDeductions: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualItems: [], allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 63, retirementBalance: 0, retirementGrowth: 1.5, retirementInterestModel: 'nominal', cnPastPensionYears: 0, cnPastPensionIndex: 1, cnAverageWage: 12577 }
+      cn: {
+        cnMealsCount: 12, cnChildEducationCount: 1, cnChildCareCount: 1, cnMedicalCount: 1, cnShared: false,
+        cnReliefEnabled: false, cnReliefMode: 'allowances', ...Object.fromEntries(cnReliefKeys.map(key => [key, 0])),
+        location: 'cn', monthly: 30000, months: 13, cnBonusEligible: true, cnContract: 'full', cnEmployeeSocial: 10.5, cnEmployerSocial: 25.7, cnEmployeeHousing: 12, cnEmployerHousing: 12, cnSocialMin: 7546, cnSocialMax: 37731, cnHousingMin: 2740, cnHousingMax: 37302, cnDeductions: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualItems: [], allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 63, retirementBalance: 0, retirementGrowth: 1.5, retirementInterestModel: 'nominal', cnPastPensionYears: 0, cnPastPensionIndex: 1, cnAverageWage: 12577 }
     };
     const comparisonMetrics = {
       adjustedPensionHousing: { label: 'cashPensionHousing', help: 'cashPensionHousingHelp' },
@@ -590,6 +707,13 @@
       if (location === 'cn' && offer.cnSocialMax === 37302) offer.cnSocialMax = 37731;
       offer.cnBonusEligible = Boolean(offer.cnBonusEligible);
       offer.cnContract = ['noSocial', 'foreigner'].includes(raw?.cnContract) ? 'noSocial' : 'full';
+      if (location === 'cn') {
+        offer.cnReliefEnabled = raw?.cnReliefEnabled === true;
+        offer.cnReliefMode = raw?.cnReliefMode === 'deductions' ? 'deductions' : 'allowances';
+        offer.cnShared = raw?.cnShared === true;
+        for (const key of cnCountKeys) offer[key] = cnCount(key, offer[key]);
+        for (const key of cnReliefKeys) offer[key] = cnAmount(offer, key);
+      }
       const legacyAnnual = Number(raw?.annualExpenses);
       offer.annualItems = Array.isArray(raw?.annualItems) ? raw.annualItems.map(x => ({ name: String(x?.name ?? ''), amount: Number.isFinite(Number(x?.amount)) ? Number(x.amount) : 0 })) : legacyAnnual > 0 ? [{ name: '', amount: legacyAnnual }] : [];
       delete offer.annualExpenses;
@@ -670,18 +794,29 @@
       const employerSocial = socialBase * paidMonths * o.cnEmployerSocial / 100;
       const employeeHousing = housingBase * paidMonths * o.cnEmployeeHousing / 100;
       const employerHousing = housingBase * paidMonths * o.cnEmployerHousing / 100;
-      const deductions = employeeSocial + employeeHousing + o.cnDeductions;
-      const combinedTax = cnTax(Math.max(0, gross - 60000 - deductions));
-      const separateTax = cnTax(Math.max(0, salary - 60000 - deductions)) + cnBonusTax(bonus);
-      const tax = o.cnBonusEligible ? Math.min(combinedTax, separateTax) : combinedTax;
-      const method = tax === separateTax ? t('separateBonus') : t('combinedIncome');
+      const housingConflict = o.cnMortgage > 0 && o.cnRent > 0;
+      const enteredRelief = o.cnReliefEnabled ? cnReliefItems[o.cnReliefMode].reduce((sum, key) => {
+        if (housingConflict && (key === 'cnRent' || key === 'cnMortgage')) return sum;
+        return sum + cnAmount(o, key) + (key === 'cnHomeVisits' ? cnAmount(o, 'cnSecondVisit') : 0);
+      }, 0) : 0;
+      const relief = o.cnReliefMode === 'allowances' ? Math.min(enteredRelief, Math.max(0, salary)) : enteredRelief;
+      const base = salary - 60000 - employeeSocial - employeeHousing - o.cnDeductions;
+      // Reassess the bonus method for each scenario, since relief can change which costs less.
+      function assess(taxableSalary) {
+        const salaryTax = cnTax(taxableSalary);
+        const combined = cnTax(taxableSalary + bonus);
+        const separate = salaryTax + cnBonusTax(bonus);
+        const useSeparate = o.cnBonusEligible && separate <= combined;
+        return { salaryTax, tax: useSeparate ? separate : combined, method: t(useSeparate ? 'separateBonus' : 'combinedIncome') };
+      }
+      const { tax, salaryTax, method } = assess(base - relief);
+      const taxSaved = relief ? assess(base).tax - tax : 0;
       const takeHome = gross - employeeSocial - employeeHousing - tax;
-      const salaryTax = cnTax(Math.max(0, salary - 60000 - deductions));
       const standardSplit = o.cnEmployeeSocial === 0 || o.cnEmployeeSocial >= 10;
       const retirementDeposits = standardSplit ? socialBase * paidMonths * (o.cnEmployeeSocial === 0 ? 0 : .08) : null;
       const healthcareDeposits = standardSplit ? socialBase * paidMonths * (o.cnEmployeeSocial === 0 ? 0 : .02) : null;
       const otherInsurance = standardSplit ? employeeSocial + employerSocial - retirementDeposits - healthcareDeposits : null;
-      return { gross, tax, employee: employeeSocial + employeeHousing, employer: employerSocial + employerHousing, takeHome, regularTakeHome: (salary - employeeSocial - employeeHousing - salaryTax) / 12, bonusTakeHome: bonus - (tax - salaryTax), account: employeeHousing + employerHousing, housingFund: employeeHousing + employerHousing, retirementDeposits, healthcareDeposits, otherInsurance, currency: 'CNY', employeeSocial, employerSocial, employeeHousing, employerHousing, taxMethod: method, note: `${t('housingFundAccount')}: ${t('you')} ${fmt(employeeHousing, 'CNY')} + ${t('employer')} ${fmt(employerHousing, 'CNY')} = ${fmt(employeeHousing + employerHousing, 'CNY')}` };
+      return { gross, tax, relief, taxSaved, housingConflict, cappedAtSalary: enteredRelief > relief, employee: employeeSocial + employeeHousing, employer: employerSocial + employerHousing, takeHome, regularTakeHome: (salary - employeeSocial - employeeHousing - salaryTax) / 12, bonusTakeHome: bonus - (tax - salaryTax), account: employeeHousing + employerHousing, housingFund: employeeHousing + employerHousing, retirementDeposits, healthcareDeposits, otherInsurance, currency: 'CNY', employeeSocial, employerSocial, employeeHousing, employerHousing, taxMethod: method, note: `${t('housingFundAccount')}: ${t('you')} ${fmt(employeeHousing, 'CNY')} + ${t('employer')} ${fmt(employerHousing, 'CNY')} = ${fmt(employeeHousing + employerHousing, 'CNY')}` };
     }
 
     function cpfReferenceMonthly(capitalAt55, age) {
@@ -811,6 +946,8 @@
     }
 
     const fieldMap = {
+      '.cn-relief-enabled': 'cnReliefEnabled', '.cn-relief-mode': 'cnReliefMode',
+      ...Object.fromEntries([...cnReliefKeys, ...cnCountKeys, 'cnShared'].map(key => ['.' + key, key])),
       '.sg-oa-end-age': 'sgOaEndAge',
       '.retirement-stop-age': 'retirementStopAge', '.sg-cpf-payout-mode': 'sgCpfPayoutMode', '.sg-retirement-sum': 'sgRetirementSum',
       '.sg-cpf-age-band': 'sgCpfAgeBand',
@@ -819,20 +956,69 @@
       '.name':'name', '.location':'location', '.monthly':'monthly', '.months':'months', '.sg-tax-status':'sgTaxStatus', '.sg-employee-rate':'sgEmployeeRate', '.sg-employer-rate':'sgEmployerRate', '.sg-ow-cap':'sgOwCap', '.sg-annual-cap':'sgAnnualCap', '.sg-reliefs':'sgReliefs', '.cn-bonus-eligible':'cnBonusEligible', '.cn-employee-social':'cnEmployeeSocial', '.cn-employer-social':'cnEmployerSocial', '.cn-housing-rate':'cnEmployeeHousing', '.cn-social-min':'cnSocialMin', '.cn-social-max':'cnSocialMax', '.cn-housing-min':'cnHousingMin', '.cn-housing-max':'cnHousingMax', '.cn-deductions':'cnDeductions', '.housing-cost':'housingCost', '.housing-allowance':'housingAllowance', '.food-cost':'foodCost', '.allowance-notes':'allowanceNotes', '.sg-cpf-eligible':'sgCpfEligible'
     };
 
+    function cnItemField(key) {
+      const amount = (field, trip) => {
+        const label = trip ? t(key) + ' · ' + t(trip) : t(key);
+        return `<input class="${field}" type="number" min="0" step="0.01" inputmode="decimal"
+          aria-label="${label}" placeholder="${trip ? t(trip) : '0'}">`;
+      };
+      let option = '';
+      if (cnUnits[key]) {
+        option = `<label>${t(cnUnits[key])}<input class="${key}Count" type="number" min="1" ${key === 'cnMeals' ? 'max="12"' : ''}
+          step="1" inputmode="numeric" aria-label="${t(key)} · ${t(cnUnits[key])}"></label>`;
+      } else if (key === 'cnElderCare') {
+        option = `<label><input class="cnShared" type="checkbox">${t('cnShared')}</label>`;
+      }
+      const inputs = key === 'cnHomeVisits'
+        ? `<div class="cn-trips">${amount(key, 'cnTripOne')}${amount('cnSecondVisit', 'cnTripTwo')}</div>`
+        : amount(key);
+      return `<div class="cn-item">
+        <div class="cn-item-head"><span class="cn-item-title">${t(key)}</span>${option}</div>
+        ${inputs}<span class="field-help">${t(key + 'Hint')}</span>
+      </div>`;
+    }
+
+    function updateCnLimits(node, offer) {
+      for (const [key, limit] of Object.entries(cnLimits)) {
+        const input = q(node, '.' + key);
+        const max = limit(offer);
+        input.max = max;
+        input.placeholder = t('cnMax', max.toLocaleString('en-US'));
+        if (offer[key] > max) input.value = offer[key] = max;
+      }
+    }
+
     function render() {
       const host = document.getElementById('scenarios');
       host.innerHTML = '';
       offers.forEach((offer, index) => {
         const node = document.getElementById('scenario-template').content.firstElementChild.cloneNode(true);
+        for (const [group, keys] of Object.entries(cnReliefItems)) {
+          const section = group === 'allowances' ? '.cn-allowances' : '.cn-deduction-items';
+          q(node, section + ' .simple-settings').innerHTML = keys.map(cnItemField).join('');
+        }
         applyTranslations(node);
         node.dataset.id = offer.id;
         node.classList.toggle('cn', offer.location === 'cn');
         for (const [selector, key] of Object.entries(fieldMap)) {
           const input = q(node, selector);
-          if (offer[key] !== undefined) input.type === 'checkbox' ? input.checked = Boolean(offer[key]) : input.value = offer[key];
-          input.addEventListener('input', e => {
+          const reliefItem = cnReliefKeys.includes(key);
+          if (offer[key] !== undefined) {
+            if (input.type === 'checkbox') input.checked = Boolean(offer[key]);
+            else input.value = reliefItem && !offer[key] ? '' : offer[key];
+          }
+          const isCount = cnCountKeys.includes(key);
+          input.addEventListener(isCount ? 'change' : 'input', e => {
             const target = offers.find(x => x.id === offer.id);
             target[key] = e.target.type === 'checkbox' ? e.target.checked : key === 'sgCpfLifeMonthly' && e.target.value === '' ? null : e.target.type === 'number' ? Number(e.target.value) : e.target.value;
+            if (reliefItem) {
+              const amount = cnAmount(target, key);
+              if (amount !== target[key]) input.value = target[key] = amount;
+            }
+            if (isCount || key === 'cnShared') {
+              if (isCount) input.value = target[key] = cnCount(key, target[key]);
+              updateCnLimits(node, target);
+            }
             if (target.location === 'sg' && ['monthly', 'months', 'sgCpfEligible', 'sgOwCap', 'sgAnnualCap', 'sgCpfAgeBand', 'retirementCurrentAge', 'retirementStopAge', 'retirementAge', 'retirementBalance', 'retirementGrowth', 'sgRetirementSum', 'sgOaRetained'].includes(key)) {
               target.sgCpfLifeMonthly = null;
               target.sgCpfPayoutMode = 'auto';
@@ -868,6 +1054,7 @@
             }
           });
         }
+        if (offer.location === 'cn') updateCnLimits(node, offer);
         node.querySelectorAll('.sg-fields').forEach(x => x.hidden = offer.location !== 'sg');
         q(node, '.sg-cpf-choice-fields').hidden = offer.location !== 'sg' || !offer.sgCpfEligible;
         q(node, '.sg-cpf-overrides').hidden = !offer.sgCpfEligible;
@@ -950,6 +1137,15 @@
 
     function renderResult(node, offer) {
       const r = calculate(offer);
+      if (offer.location === 'cn') {
+        q(node, '.cn-relief-options').hidden = !offer.cnReliefEnabled;
+        q(node, '.cn-allowances').hidden = offer.cnReliefMode !== 'allowances';
+        q(node, '.cn-deduction-items').hidden = offer.cnReliefMode !== 'deductions';
+        q(node, '.cnMortgage').disabled = offer.cnRent > 0 && !r.housingConflict;
+        q(node, '.cnRent').disabled = offer.cnMortgage > 0 && !r.housingConflict;
+        q(node, '[data-i18n="cnHousingChoice"]').textContent = t(r.housingConflict ? 'cnHousingConflict' : 'cnHousingChoice');
+        q(node, '.cn-relief-total').innerHTML = `<span>${t(r.cappedAtSalary ? 'cnSalaryCap' : 'cnReliefSum')} ${fmt(r.relief, 'CNY')}</span><span>${t('cnTaxSaved')} ${fmt(r.taxSaved, 'CNY')}</span>`;
+      }
       const accountAmount = amount => amount === null ? t('retirementUnavailable') : fmt(amount, r.currency);
       const cpfShare = amount => t('cpfShare', r.account ? (amount / r.account * 100).toFixed(2).replace(/\.00$/, '') : '0');
       q(node, '.result').innerHTML = `
@@ -1125,6 +1321,25 @@
       const china = calculate(defaults.cn);
       console.assert(china.account === 86400 && china.account === china.employeeHousing + china.employerHousing, 'Shanghai account includes housing fund only');
       console.assert(china.employer === china.employerSocial + china.employerHousing, 'Employer contributions include housing fund and social insurance');
+      {
+        const offer = normalizeOffer({ location: 'cn', cnReliefEnabled: true, cnHousingBenefit: 24000, cnMeals: 6000, cnRent: 18000, cnChildCare: 24000 });
+        const exempt = calculate(offer);
+        const special = calculate(normalizeOffer(JSON.parse(JSON.stringify({ ...offer, cnReliefMode: 'deductions' }))));
+        console.assert(!normalizeOffer({ location: 'cn' }).cnReliefEnabled && calculate({ ...offer, cnReliefEnabled: false }).tax === china.tax, 'Legacy and disabled offers ignore both groups');
+        console.assert(exempt.relief === 30000 && exempt.taxSaved === 6000 && special.relief === 42000 && special.taxSaved === 8400, 'Only the selected annual amounts reduce tax');
+        console.assert(exempt.takeHome === china.takeHome + 6000 && exempt.adjustedTakeHome === exempt.takeHome && exempt.employee === china.employee, 'Tax relief does not add cash or change contributions');
+        console.assert(calculate(normalizeOffer({ ...offer, cnReliefMode: 'deductions', cnMortgage: 12000 })).relief === 24000, 'Conflicting housing deductions are excluded');
+        const meals = normalizeOffer({ ...offer, cnMealsCount: 15, cnMeals: 140000, cnHomeVisits: 3000, cnSecondVisit: 4000 });
+        console.assert(meals.cnMeals === 120000 && calculate(meals).relief === 151000, 'Full-year meal limit and two home visits');
+        console.assert(calculate({ ...meals, cnMealsCount: 3 }).relief === 61000, 'Meal cap scales by eligible months');
+        console.assert(calculate({ ...meals, cnHousingBenefit: 400000 }).relief === 360000, 'Allowances cannot exceed base pay');
+        const capped = normalizeOffer({ ...offer, cnReliefMode: 'deductions', cnRent: 25000, cnChildEducationCount: 2, cnChildEducation: 60000, cnMedical: 95000, cnElderCare: 40000, cnContinuingEducation: 10000 });
+        console.assert(calculate(capped).relief === 18000 + 48000 + 80000 + 36000 + 8400 + 24000, 'Annual limits for each deduction');
+        console.assert(calculate({ ...capped, cnShared: true, cnRent: 0, cnMortgage: 18000 }).relief === 12000 + 48000 + 80000 + 18000 + 8400 + 24000, 'Shared elder support and first-home loan limits');
+        const combined = calculate({ ...offer, cnBonusEligible: false, cnDeductions: 5000 });
+        console.assert(combined.tax === cnTax(390000 - 60000 - 81000 - 5000 - 30000) && combined.regularTakeHome * 12 + combined.bonusTakeHome === combined.takeHome, 'Combined bonus and other deductions reconcile');
+        console.assert(calculate({ ...offer, cnHousingBenefit: 360000 }).tax === 0, 'Tax cannot go below zero');
+      }
       const food = calculate({ ...defaults.sg, foodCost: 150 });
       console.assert(food.allowances === 0 && food.annualCosts === 7800, 'Weekly food cost check');
       for (const location of ['sg', 'cn']) {
