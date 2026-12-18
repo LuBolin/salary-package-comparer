@@ -478,13 +478,13 @@
         cnExemptAllowances: 'Tax-exempt allowances (8)', cnSpecialDeductions: 'Special additional deductions (7)',
         cnReliefPolicy: 'Foreign nationals with Chinese tax residency choose once per tax year.',
         cnPolicySource: 'Policy through 31 Dec 2027',
-        cnAllowanceHelp: 'Enter annual CNY amounts included in pay. Keep receipts. Employer limits apply.',
-        cnDeductionHelp: 'Enter your annual share in CNY. Exclude amounts already claimed elsewhere.',
+        cnAllowanceHelp: 'Enter amounts included in pay. Monthly amounts count 12 times per year.',
+        cnDeductionHelp: 'Enter your share only. Monthly amounts count 12 times per year.',
         cnAllowanceRules: 'Eligibility and documentation', cnDeductionList: 'Deduction categories',
         cnHousingChoice: 'Claim either rent or mortgage interest.',
         cnHousingConflict: 'Both housing amounts are excluded until you clear one.',
         cnSalaryCap: 'Capped at annual base pay', cnReliefSum: 'Annual total', cnTaxSaved: 'Annual tax saved',
-        cnMonths: 'Months', cnChildren: 'Children', cnPeople: 'People', cnShared: 'Has siblings',
+        cnMonthlyUnit: 'CNY/month', cnAnnualUnit: 'CNY/year', cnTripUnit: 'CNY/trip', cnChildren: 'Children', cnPeople: 'People', cnShared: 'Has siblings',
         cnTripOne: 'Trip 1', cnTripTwo: 'Trip 2', cnMax: amount => 'Up to ¥' + amount,
         cnHousingBenefitHint: 'Local rent only. Excludes utilities and local homeowners.',
         cnMealsHint: 'Dining only, up to ¥10,000/month. No groceries.',
@@ -496,7 +496,7 @@
         cnMedicalHint: 'Eligible costs above ¥15,000, up to ¥80,000/person/year.',
         cnMortgageHint: 'First home, ¥1,000/month for up to 240 months.', cnRentHint: 'Shanghai, ¥1,500/month without a local home.',
         cnElderCareHint: 'Age 60+. ¥3,000/month or up to ¥1,500 with siblings.',
-        cnHousingBenefit: 'Housing', cnMeals: 'Meals', cnLaundry: 'Laundry', cnRelocation: 'Relocation',
+        cnHousingBenefit: 'Rent allowance', cnMeals: 'Meals', cnLaundry: 'Laundry', cnRelocation: 'Relocation',
         cnTravel: 'Business travel', cnHomeVisits: 'Home leave travel', cnLanguage: 'Language training', cnSchoolFees: 'Children’s education fees',
         cnChildEducation: 'Children’s education', cnContinuingEducation: 'Continuing education', cnMedical: 'Serious illness expenses',
         cnMortgage: 'Home loan interest', cnRent: 'Housing rent', cnElderCare: 'Elderly support', cnChildCare: 'Childcare under age 3',
@@ -595,13 +595,13 @@
         cnReliefTitle: '外籍人员免税政策', cnReliefChoice: '本年度适用方式',
         cnExemptAllowances: '免税补贴（8项）', cnSpecialDeductions: '专项附加扣除（7项）',
         cnReliefPolicy: '外籍居民个人每个纳税年度只能选一种方式。', cnPolicySource: '政策有效至2027年12月31日',
-        cnAllowanceHelp: '填写工资内的年度金额（元），按公司限额计算，需留存票据。',
-        cnDeductionHelp: '填写本人分摊后的全年扣除额（元），请勿重复扣除。',
+        cnAllowanceHelp: '填写已计入工资的补贴，月金额按 12 个月计算。请留存票据。',
+        cnDeductionHelp: '填写本人分摊后的扣除额，月金额按 12 个月计算。请勿重复扣除。',
         cnAllowanceRules: '免税条件与凭证要求', cnDeductionList: '扣除项目清单',
         cnHousingChoice: '住房租金与房贷利息二选一。',
         cnHousingConflict: '住房租金和贷款利息暂未计入，请清空其中一项。',
         cnSalaryCap: '已按全年基本工资封顶', cnReliefSum: '年度合计', cnTaxSaved: '预计全年节税',
-        cnMonths: '月数', cnChildren: '子女人数', cnPeople: '人数', cnShared: '非独生子女',
+        cnMonthlyUnit: '元/月', cnAnnualUnit: '元/年', cnTripUnit: '元/次', cnChildren: '子女人数', cnPeople: '人数', cnShared: '非独生子女',
         cnTripOne: '第1次', cnTripTwo: '第2次', cnMax: amount => '最高 ¥' + amount,
         cnHousingBenefitHint: '工作地无自有住房，仅限房租，不含水电燃气。',
         cnMealsHint: '餐饮每月最多 ¥10,000，不含超市、便利店购物。',
@@ -613,7 +613,7 @@
         cnMedicalHint: '医保内自付超过 ¥15,000 的部分，每人每年最多 ¥80,000。',
         cnMortgageHint: '首套房贷每月 ¥1,000，最长 240 个月。', cnRentHint: '上海无自有住房，每月 ¥1,500。',
         cnElderCareHint: '老人年满 60 岁，每月 ¥3,000，非独生子女每人每月最多 ¥1,500。',
-        cnHousingBenefit: '住房补贴', cnMeals: '伙食补贴', cnLaundry: '洗衣费', cnRelocation: '搬迁费',
+        cnHousingBenefit: '住房补贴（房租）', cnMeals: '伙食补贴', cnLaundry: '洗衣费', cnRelocation: '搬迁费',
         cnTravel: '境内外出差补贴', cnHomeVisits: '探亲费', cnLanguage: '语言训练费', cnSchoolFees: '子女教育费',
         cnChildEducation: '子女教育', cnContinuingEducation: '继续教育', cnMedical: '大病医疗',
         cnMortgage: '住房贷款利息', cnRent: '住房租金', cnElderCare: '赡养老人', cnChildCare: '3岁以下婴幼儿照护',
@@ -649,22 +649,25 @@
       deductions: ['cnChildEducation', 'cnContinuingEducation', 'cnMedical', 'cnMortgage', 'cnRent', 'cnElderCare', 'cnChildCare']
     };
     const cnReliefKeys = [...Object.values(cnReliefItems).flat(), 'cnSecondVisit'];
+    // Keep saved offers and tax calculations in annual CNY. Convert only at the input boundary.
+    const cnMonthlyItems = new Set(['cnHousingBenefit', 'cnMeals', 'cnRent']);
+    const cnInputAmount = (key, annual) => cnMonthlyItems.has(key) ? Number((annual / 12).toFixed(2)) : annual;
     const cnUnits = {
-      cnMeals: 'cnMonths', cnChildEducation: 'cnChildren', cnChildCare: 'cnChildren', cnMedical: 'cnPeople'
+      cnChildEducation: 'cnChildren', cnChildCare: 'cnChildren', cnMedical: 'cnPeople'
     };
     const cnCountKeys = Object.keys(cnUnits).map(key => key + 'Count');
     const cnLimits = {
-      cnMeals: o => 10000 * o.cnMealsCount,
+      cnMeals: () => 10000 * 12,
       cnChildEducation: o => 24000 * o.cnChildEducationCount,
       cnChildCare: o => 24000 * o.cnChildCareCount,
       cnMedical: o => 80000 * o.cnMedicalCount,
       cnContinuingEducation: () => 4800 + 3600,
       cnMortgage: () => 12000,
-      cnRent: () => 18000,
+      cnRent: () => 1500 * 12,
       cnElderCare: o => o.cnShared ? 18000 : 36000
     };
-    function cnCount(key, value) {
-      return Math.min(key === 'cnMealsCount' ? 12 : Number.MAX_SAFE_INTEGER, Math.max(1, Math.floor(value || 1)));
+    function cnCount(value) {
+      return Math.min(Number.MAX_SAFE_INTEGER, Math.max(1, Math.floor(value || 1)));
     }
     function cnAmount(o, key) {
       return Math.min(cnLimits[key]?.(o) ?? Infinity, Math.max(0, o[key] || 0));
@@ -672,7 +675,7 @@
     const defaults = {
       sg: { location: 'sg', monthly: 6000, months: 13, sgTaxStatus: 'resident', sgCpfEligible: true, sgEmployeeRate: 20, sgEmployerRate: 17, sgOwCap: 8000, sgAnnualCap: 102000, sgReliefs: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualItems: [], allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 65, retirementBalance: 0, retirementGrowth: 4, retirementInterestModel: 'nominal', sgOaRetained: 0, sgCpfLifeMonthly: null, sgCpfPayoutMode: 'auto', sgRetirementSum: 440800, sgOaWithdrawalMode: 'withdraw', sgOaEndAge: 80, sgCpfAgeBand: '35' },
       cn: {
-        cnMealsCount: 12, cnChildEducationCount: 1, cnChildCareCount: 1, cnMedicalCount: 1, cnShared: false,
+        cnChildEducationCount: 1, cnChildCareCount: 1, cnMedicalCount: 1, cnShared: false,
         cnReliefEnabled: false, cnReliefMode: 'allowances', ...Object.fromEntries(cnReliefKeys.map(key => [key, 0])),
         location: 'cn', monthly: 30000, months: 13, cnBonusEligible: true, cnContract: 'full', cnEmployeeSocial: 10.5, cnEmployerSocial: 25.7, cnEmployeeHousing: 12, cnEmployerHousing: 12, cnSocialMin: 7546, cnSocialMax: 37731, cnHousingMin: 2740, cnHousingMax: 37302, cnDeductions: 0, housingCost: 0, housingAllowance: 0, foodCost: 0, otherMonthlyCosts: 0, annualItems: [], allowanceNotes: '', retirementCurrentAge: 25, retirementStopAge: 50, retirementAge: 63, retirementBalance: 0, retirementGrowth: 1.5, retirementInterestModel: 'nominal', cnPastPensionYears: 0, cnPastPensionIndex: 1, cnAverageWage: 12577 }
     };
@@ -711,7 +714,8 @@
         offer.cnReliefEnabled = raw?.cnReliefEnabled === true;
         offer.cnReliefMode = raw?.cnReliefMode === 'deductions' ? 'deductions' : 'allowances';
         offer.cnShared = raw?.cnShared === true;
-        for (const key of cnCountKeys) offer[key] = cnCount(key, offer[key]);
+        delete offer.cnMealsCount;
+        for (const key of cnCountKeys) offer[key] = cnCount(offer[key]);
         for (const key of cnReliefKeys) offer[key] = cnAmount(offer, key);
       }
       const legacyAnnual = Number(raw?.annualExpenses);
@@ -957,14 +961,16 @@
     };
 
     function cnItemField(key) {
+      const unit = t(key === 'cnHomeVisits' ? 'cnTripUnit' : cnMonthlyItems.has(key) ? 'cnMonthlyUnit' : 'cnAnnualUnit');
+      const title = t(key) + ' · ' + unit;
       const amount = (field, trip) => {
-        const label = trip ? t(key) + ' · ' + t(trip) : t(key);
+        const label = trip ? title + ' · ' + t(trip) : title;
         return `<input class="${field}" type="number" min="0" step="0.01" inputmode="decimal"
           aria-label="${label}" placeholder="${trip ? t(trip) : '0'}">`;
       };
       let option = '';
       if (cnUnits[key]) {
-        option = `<label>${t(cnUnits[key])}<input class="${key}Count" type="number" min="1" ${key === 'cnMeals' ? 'max="12"' : ''}
+        option = `<label>${t(cnUnits[key])}<input class="${key}Count" type="number" min="1"
           step="1" inputmode="numeric" aria-label="${t(key)} · ${t(cnUnits[key])}"></label>`;
       } else if (key === 'cnElderCare') {
         option = `<label><input class="cnShared" type="checkbox">${t('cnShared')}</label>`;
@@ -973,7 +979,7 @@
         ? `<div class="cn-trips">${amount(key, 'cnTripOne')}${amount('cnSecondVisit', 'cnTripTwo')}</div>`
         : amount(key);
       return `<div class="cn-item">
-        <div class="cn-item-head"><span class="cn-item-title">${t(key)}</span>${option}</div>
+        <div class="cn-item-head"><span class="cn-item-title">${title}</span>${option}</div>
         ${inputs}<span class="field-help">${t(key + 'Hint')}</span>
       </div>`;
     }
@@ -981,10 +987,14 @@
     function updateCnLimits(node, offer) {
       for (const [key, limit] of Object.entries(cnLimits)) {
         const input = q(node, '.' + key);
-        const max = limit(offer);
+        const annualMax = limit(offer);
+        const max = cnInputAmount(key, annualMax);
         input.max = max;
         input.placeholder = t('cnMax', max.toLocaleString('en-US'));
-        if (offer[key] > max) input.value = offer[key] = max;
+        if (offer[key] > annualMax) {
+          offer[key] = annualMax;
+          input.value = max;
+        }
       }
     }
 
@@ -1005,18 +1015,21 @@
           const reliefItem = cnReliefKeys.includes(key);
           if (offer[key] !== undefined) {
             if (input.type === 'checkbox') input.checked = Boolean(offer[key]);
-            else input.value = reliefItem && !offer[key] ? '' : offer[key];
+            else if (reliefItem) input.value = offer[key] ? cnInputAmount(key, offer[key]) : '';
+            else input.value = offer[key];
           }
           const isCount = cnCountKeys.includes(key);
           input.addEventListener(isCount ? 'change' : 'input', e => {
             const target = offers.find(x => x.id === offer.id);
             target[key] = e.target.type === 'checkbox' ? e.target.checked : key === 'sgCpfLifeMonthly' && e.target.value === '' ? null : e.target.type === 'number' ? Number(e.target.value) : e.target.value;
             if (reliefItem) {
+              if (cnMonthlyItems.has(key)) target[key] = Number((target[key] * 12).toFixed(2));
               const amount = cnAmount(target, key);
-              if (amount !== target[key]) input.value = target[key] = amount;
+              if (amount !== target[key]) input.value = cnInputAmount(key, amount);
+              target[key] = amount;
             }
             if (isCount || key === 'cnShared') {
-              if (isCount) input.value = target[key] = cnCount(key, target[key]);
+              if (isCount) input.value = target[key] = cnCount(target[key]);
               updateCnLimits(node, target);
             }
             if (target.location === 'sg' && ['monthly', 'months', 'sgCpfEligible', 'sgOwCap', 'sgAnnualCap', 'sgCpfAgeBand', 'retirementCurrentAge', 'retirementStopAge', 'retirementAge', 'retirementBalance', 'retirementGrowth', 'sgRetirementSum', 'sgOaRetained'].includes(key)) {
@@ -1329,9 +1342,10 @@
         console.assert(exempt.relief === 30000 && exempt.taxSaved === 6000 && special.relief === 42000 && special.taxSaved === 8400, 'Only the selected annual amounts reduce tax');
         console.assert(exempt.takeHome === china.takeHome + 6000 && exempt.adjustedTakeHome === exempt.takeHome && exempt.employee === china.employee, 'Tax relief does not add cash or change contributions');
         console.assert(calculate(normalizeOffer({ ...offer, cnReliefMode: 'deductions', cnMortgage: 12000 })).relief === 24000, 'Conflicting housing deductions are excluded');
-        const meals = normalizeOffer({ ...offer, cnMealsCount: 15, cnMeals: 140000, cnHomeVisits: 3000, cnSecondVisit: 4000 });
+        const meals = normalizeOffer({ ...offer, cnMealsCount: 3, cnMeals: 140000, cnHomeVisits: 3000, cnSecondVisit: 4000 });
         console.assert(meals.cnMeals === 120000 && calculate(meals).relief === 151000, 'Full-year meal limit and two home visits');
-        console.assert(calculate({ ...meals, cnMealsCount: 3 }).relief === 61000, 'Meal cap scales by eligible months');
+        console.assert(!('cnMealsCount' in meals) && cnInputAmount('cnMeals', meals.cnMeals) === 10000, 'Monthly meals always use a full year');
+        console.assert(cnInputAmount('cnHousingBenefit', offer.cnHousingBenefit) === 2000 && cnInputAmount('cnRent', offer.cnRent) === 1500 && cnInputAmount('cnChildCare', offer.cnChildCare) === 24000, 'Saved annual amounts use the displayed period');
         console.assert(calculate({ ...meals, cnHousingBenefit: 400000 }).relief === 360000, 'Allowances cannot exceed base pay');
         const capped = normalizeOffer({ ...offer, cnReliefMode: 'deductions', cnRent: 25000, cnChildEducationCount: 2, cnChildEducation: 60000, cnMedical: 95000, cnElderCare: 40000, cnContinuingEducation: 10000 });
         console.assert(calculate(capped).relief === 18000 + 48000 + 80000 + 36000 + 8400 + 24000, 'Annual limits for each deduction');
